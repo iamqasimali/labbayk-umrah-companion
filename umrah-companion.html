@@ -367,11 +367,204 @@ footer a{color:#e2c06d}
   .ring .spin,.p-play.on,.recording-dot{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- app layout (redesign): one tab at a time, bottom tab bar, folded dua cards ---------- */
+[data-tab][hidden]{display:none!important}
+.nav-links{display:none}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:6px max(4px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;white-space:nowrap}
+.tabbar a span{display:grid;place-items:center;width:54px;height:30px;border-radius:999px;transition:background .2s,color .2s}
+.tabbar a[aria-current="page"]{color:var(--ink);font-weight:700}
+.tabbar a[aria-current="page"] span{background:var(--kiswa);color:#e2c06d}
+@media (min-width:860px){.tabbar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}}
+body .pwa-bar{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+@media (min-width:860px){body .pwa-bar{bottom:96px}}
+
+/* home */
+.home{padding-block:20px 32px}
+.home .wrap{display:grid;gap:14px}
+.continue{display:grid;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.continue .k{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.continue .k span{letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted);font-size:.85rem}
+.continue b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.25}
+.continue small{color:var(--muted);font-size:.88rem}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qa{display:grid;gap:10px;align-content:start;text-align:left;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:96px;font:inherit}
+.qa i{width:38px;height:38px;border-radius:12px;background:var(--kiswa);color:#e2c06d;display:grid;place-items:center}
+.qa b{font-size:1rem;display:block}
+.qa small{color:var(--muted);font-size:.82rem}
+.trip-set{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.trip-set summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.trip-set summary::-webkit-details-marker{display:none}
+.trip-set summary::after,.listen summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 12px;flex:none;transition:transform .2s}
+.trip-set[open] summary::after,.listen[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.trip-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 16px}
+.trip-fields label{display:grid;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.trip-fields label.full{grid-column:1/-1}
+.trip-fields input{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;text-transform:none;letter-spacing:0}
+
+/* listening settings fold into one line */
+details.listen{display:block}
+.listen summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:44px}
+.listen summary::-webkit-details-marker{display:none}
+.listen summary h3{flex:none}
+.listen-sum{flex:1;min-width:0;color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.listen[open] > .opts{margin-top:10px}
+.listen > .opts,.listen > .toggles,.listen > .notice{margin-top:14px}
+
+/* folded dua cards: one line until opened or played */
+.dua-toggle{all:unset;box-sizing:border-box;display:grid;gap:2px;flex:1;min-width:0;cursor:pointer;border-radius:8px}
+.dua-toggle:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
+.ar-peek{display:none;font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--gold);font-size:calc(var(--ar-size) * .72);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fold-duas .dua:not(.open) :is(.ar,.ro,.ur,.en,.note){display:none}
+body.fold-duas .dua:not(.open) .ar-peek{display:block}
+body.fold-duas .dua:not(.open){gap:8px;padding:14px 16px}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:8px 4px 0;display:none}
+body.fold-duas .chev{display:inline-block}
+body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
+
+/* softer, rounder surfaces */
+:root{--radius:18px}
+.dua,.panel,.listen,.counter,.place-card{border-radius:var(--radius)}
+
+/* ---------- prayer times, separated card, learned duas, round counter ---------- */
+.qa.wide{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;min-height:68px}
+.qa.help i{background:#1d6a4c;color:#fff}
+.pray{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.pray-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pray-top .k{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pray-top small{color:var(--muted);font-size:.85rem}
+.pray-next{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
+.pray-next span{color:var(--muted);font-family:var(--f-body);font-size:.95rem;margin-left:6px}
+.pray-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pray-list div{background:var(--bg);border-radius:12px;padding:6px 8px;display:grid}
+.pray-list div.on{background:var(--kiswa);color:#e2c06d}
+.pray-list small{font-size:.75rem;color:var(--muted)}
+.pray-list div.on small{color:#cfc6ae}
+.pray-list b{font-variant-numeric:tabular-nums}
+.pray-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pray-row .seg{flex:1;min-width:200px}
+.pray-note{font-size:.8rem;color:var(--muted)}
+.qibla{display:none;gap:12px;align-items:center;border-top:1px dashed var(--line);padding-top:12px}
+.qibla.open{display:flex;flex-wrap:wrap}
+.qibla-dial{width:96px;height:96px;border-radius:50%;border:2px solid var(--line);position:relative;flex:none;background:var(--bg)}
+.qibla-dial i[hidden]{display:none}
+.nav .sizer .lang-btn{width:auto;padding:0 12px;font-weight:600;font-size:.9rem}
+.nav .sizer .lang-btn[lang=ur]{font-family:var(--f-ur);font-size:.95rem;line-height:1}
+.lang-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lang-row > span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#langSeg button[lang=ur]{font-family:var(--f-ur)}
+.t-ur{font-family:var(--f-ur) !important;letter-spacing:0 !important;text-transform:none !important;line-height:1.9}
+.lang-ur h1.t-ur,.lang-ur h2.t-ur,.lang-ur h3.t-ur{line-height:1.7}
+.qibla-dial i{position:absolute;left:50%;top:8px;bottom:50%;width:4px;margin-left:-2px;background:var(--gold-bright);border-radius:4px;transform-origin:50% 100%;transition:transform .2s}
+.qibla-dial i::before{content:"";position:absolute;top:-6px;left:-5px;border:7px solid transparent;border-bottom-color:var(--gold-bright);border-top:0}
+.qibla-dial span{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:700;color:var(--muted)}
+.qibla-txt{flex:1;min-width:180px;display:grid;gap:6px;font-size:.92rem}
+.learn{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:8px}
+.learn .bar i{background:var(--green)}
+.learn-next{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dua [data-act="learn"][aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.dua.learned .learned-badge{display:inline-flex}
+.learned-badge{display:none;background:var(--green-soft);color:var(--green)}
+
+/* separated card */
+.lost{position:fixed;inset:0;z-index:100;background:#fbfaf6;color:#111;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px))}
+.lost[hidden]{display:none!important}
+.lost-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lost .icon-btn{color:#111;border-color:#c9c4b6}
+.lost-head{text-align:center;padding:14px 0 6px;display:grid;gap:4px}
+.lost-head .ar{font-family:var(--f-ar);font-size:2.3rem;line-height:1.5;color:#0b3d2a;text-align:center;display:block}
+.lost-head .ur{font-family:var(--f-ur);font-size:1.25rem;line-height:2.2;text-align:center}
+.lost-head .en{font-size:1.25rem;font-weight:700;color:#111}
+.lost-rows{display:grid;gap:10px;max-width:560px;margin:10px auto 0}
+.lost-row{background:#fff;border:2px solid #e3e0d6;border-radius:16px;padding:12px 14px;display:grid;gap:2px}
+.lost-row .l{display:flex;justify-content:space-between;font-size:.85rem;color:#555;font-weight:600}
+.lost-row .l [lang="ar"]{font-family:var(--f-ar);font-size:1.05rem}
+.lost-row .v{font-size:1.5rem;font-weight:700;word-break:break-word}
+.lost-row .v a{color:#0b3d2a}
+.lost-empty{text-align:center;color:#555;padding:20px 0}
+.lost-form{display:grid;gap:12px;max-width:560px;margin:12px auto 0}
+.lost-form label{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:#444}
+.lost-form input,.lost-form textarea{font:inherit;font-size:1.05rem;border:1px solid #c9c4b6;border-radius:12px;padding:10px 12px;min-height:46px;background:#fff;color:#111}
+.lost-form small{color:#666;font-weight:400}
+.lost-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* round counter */
+.rc{position:fixed;inset:0;z-index:100;background:var(--kiswa);color:#efe7d2;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(14px,env(safe-area-inset-left,0px))}
+.rc[hidden]{display:none!important}
+.rc-top{display:flex;align-items:center;gap:8px}
+.rc-ttl{flex:1;text-align:center;display:grid}
+.rc-ttl b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;color:#f5ecd2}
+.rc-ttl small{color:#a9a28f;font-size:.8rem}
+.rc .seg{background:rgba(255,255,255,.07);max-width:320px;margin:10px auto 0;width:100%}
+.rc .seg button{color:#a9a28f}
+.rc .seg button[aria-pressed="true"]{background:#2a2c2e;color:#f3d27e}
+.rc-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 4px;max-width:520px;width:100%;margin:0 auto}
+.rc-ring{position:relative;width:min(62vw,250px);aspect-ratio:1}
+.rc-ring svg{width:100%;height:100%;display:block}
+.rc-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc-num small{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#a9a28f;font-weight:700}
+.rc-num b{font-family:var(--f-display);font-weight:400;font-size:clamp(5rem,26vw,7.5rem);line-height:1;color:#f5ecd2}
+.rc-num span{color:#a9a28f}
+.rc-dir{font-size:1.2rem;font-weight:700;color:#e2c06d;text-align:center}
+.rc-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}
+.rc-dots div{border-radius:12px;padding:6px 0;display:grid;justify-items:center;border:1px solid rgba(255,255,255,.12);color:#8f897a}
+.rc-dots div.done{background:rgba(226,192,109,.16);color:#e2c06d;border-color:rgba(226,192,109,.35)}
+.rc-dots div.now{background:#e2c06d;color:#141210;border-color:#e2c06d}
+.rc-dots b{font-size:.95rem}
+.rc-dots small{font-size:.65rem;min-height:1.1em}
+.rc-hint{width:100%;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,109,.25);border-radius:14px;padding:8px 8px 8px 12px;font-size:.92rem}
+.rc-hint span{flex:1}
+.rc-hint button{width:44px;height:44px;border-radius:50%;border:0;background:#e2c06d;color:#141210;display:grid;place-items:center;flex:none}
+.rc-msg{text-align:center;display:grid;gap:6px;padding:8px 0}
+.rc-msg .k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#d6b25e;font-weight:700}
+.rc-msg b{font-family:var(--f-display);font-weight:400;font-size:2rem;line-height:1.2;color:#f5ecd2}
+.rc-msg p{color:#a9a28f}
+.rc-note{background:rgba(255,255,255,.05);border-radius:14px;padding:10px 12px;color:#cfc6ae;font-size:.92rem;width:100%}
+.rc-check{width:88px;height:88px;border-radius:50%;background:#5cb88f;display:grid;place-items:center;margin:0 auto}
+.rc-times{width:100%;background:rgba(255,255,255,.04);border-radius:14px;padding:6px 12px}
+.rc-times div{display:flex;justify-content:space-between;padding:3px 0;color:#cfc6ae;font-size:.92rem}
+.rc-next{width:100%;display:grid;gap:8px}
+.rc-next a,.rc-next button{display:flex;align-items:center;gap:12px;text-decoration:none;text-align:left;border-radius:16px;padding:12px 14px;min-height:52px;background:rgba(255,255,255,.05);color:#efe7d2;border:1px solid rgba(226,192,109,.3);font:inherit}
+.rc-next .go{background:#e2c06d;color:#141210;border:0;font-weight:700}
+.rc-bottom{display:grid;gap:8px;max-width:520px;width:100%;margin:0 auto}
+.rc-add{width:100%;min-height:150px;border-radius:28px;border:0;background:#e2c06d;color:#141210;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .1s,background .2s}
+.rc-add:active{transform:scale(.98)}
+.rc-add small{font-size:.9rem;font-weight:600;opacity:.75}
+.rc-add b{font-size:1.6rem}
+.rc-add.confirm{background:#f3d27e;outline:4px solid #fff}
+.rc-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rc-row button{border:0;background:transparent;color:#efe7d2;font-weight:600;min-height:44px;padding:0 6px}
+.rc-row span{color:#8f897a;font-size:.85rem;text-align:right}
+.rc-big{width:100%;min-height:60px;border-radius:20px;border:0;background:#e2c06d;color:#141210;font-weight:700;font-size:1.1rem}
+.rc-ghost{width:100%;min-height:50px;border-radius:18px;border:1px solid rgba(226,192,109,.4);background:transparent;color:#efe7d2;font-weight:600}
+.counter[hidden],.trip[hidden],.trip .chip[hidden]{display:none}
+.counter-launch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.counter-launch{grid-template-columns:1fr}}
+.cl{display:grid;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;font:inherit;color:var(--ink)}
+.cl b{font-family:var(--f-display);font-weight:400;font-size:1.3rem}
+.cl small{color:var(--muted)}
+.cl span{font-weight:700;color:var(--gold)}
+@media (max-width:720px){
+  .hero .wrap{padding-block:22px 46px;gap:10px}
+  .hero .ring{display:none}
+  .hero h1{font-size:2.1rem}
+  .hero .lede{font-size:.95rem;margin-top:8px}
+  .trip{margin-top:14px}
+  section{padding-block:32px}
+  .sec-head{margin-bottom:20px}
+}
 </style>
 
 <div class="progress" aria-hidden="true"></div>
 
-<header class="hero">
+<header class="hero" data-tab="home" data-view="any">
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
@@ -379,18 +572,10 @@ footer a{color:#e2c06d}
       <p class="ar-title" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
       <h1>Labbayk Umrah Companion</h1>
       <p class="lede">Two guides: the Umrah in Makkah, and your visit to Madinah. Every dua in Arabic, Roman Urdu, Urdu and English. Press play to listen, and set it to repeat until the words stay with you.</p>
-      <div class="trip">
-        <span class="chip"><strong>3 Nov</strong> Depart Pakistan</span>
-        <span class="chip"><strong>1 Dec</strong> Return flight</span>
-        <span class="chip" id="tripStatus">29 days</span>
-      </div>
-      <div class="hero-cta">
-        <button class="btn btn-gold" id="startPractice" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          Start practising duas
-        </button>
-        <a class="btn btn-ghost-dark" href="#umrah" data-go="umrah">Umrah guide</a>
-        <a class="btn btn-ghost-dark" href="#madinah" data-go="madinah">Madinah guide</a>
+      <div class="trip" id="tripChips" hidden>
+        <span class="chip" id="depChip"><strong id="depDate"></strong> Depart</span>
+        <span class="chip" id="retChip"><strong id="retDate"></strong> Return flight</span>
+        <span class="chip" id="tripStatus"></span>
       </div>
     </div>
     <div class="ring" aria-hidden="true">
@@ -418,14 +603,64 @@ footer a{color:#e2c06d}
     </div>
     <span class="nav-links" id="navLinks"></span>
     <div class="sizer" role="group" aria-label="Text size">
+      <button type="button" id="langBtn" class="lang-btn" aria-label="Language / زبان"></button>
       <button type="button" id="smaller" aria-label="Smaller text">A−</button>
       <button type="button" id="bigger" aria-label="Bigger text">A+</button>
     </div>
   </div>
 </nav>
 
+
 <main>
-  <section data-view="umrah" id="journey">
+  <section class="home" id="home" data-tab="home" data-view="any">
+    <div class="wrap">
+      <a class="continue" id="continueCard" href="#step-1">
+        <span class="k">Continue <span id="contStep">Step 1 of 9</span></span>
+        <b id="contTitle">Before leaving home</b>
+        <small id="contNote">Start with the first step</small>
+      </a>
+      <div class="quick">
+        <button class="qa" id="startPractice" type="button"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></i><span><b>Practise duas</b><small>Big text, repeat</small></span></button>
+        <button class="qa" type="button" data-guided="tawaf"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6"/></svg></i><span><b>Guided Tawaf</b><small>Counts your rounds</small></span></button>
+        <button class="qa" type="button" data-guided="sai"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="3"/><path d="M8 10h8M8 14h8"/></svg></i><span><b>Guided Sa'i</b><small>Safa to Marwah</small></span></button>
+        <a class="qa" href="#kaaba-map"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span><b>Kaaba map</b><small>Corners and places</small></span></a>
+        <button class="qa" type="button" data-rc="last"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>Round counter</b><small>Tawaf and Sa'i</small></span></button>
+        <button class="qa help" type="button" id="openLost"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>If we get separated</b><small>Card to show a guard</small></span></button>
+      </div>
+      <div class="pray" id="prayCard">
+        <div class="pray-top"><span class="k" id="prayCity">Prayer times · Makkah</span><small id="prayDate"></small></div>
+        <div class="pray-next" id="prayNext"></div>
+        <div class="pray-list" id="prayList"></div>
+        <div class="pray-row">
+          <div class="seg" data-setting="asr"><button type="button" data-v="1">Asr: standard</button><button type="button" data-v="2">Asr: Hanafi</button></div>
+          <button type="button" class="ghost" id="qiblaBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5l3 7h-6z"/></svg>Qibla</button>
+        </div>
+        <div class="qibla" id="qiblaBox">
+          <div class="qibla-dial" aria-hidden="true"><span>N</span><i id="qiblaArrow"></i></div>
+          <div class="qibla-txt">
+            <p id="qiblaTxt">Inside the Haram, face the Kaaba.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost" id="qiblaLoc">Use my location</button><button type="button" class="ghost" id="qiblaCompass">Turn on compass</button></div>
+          </div>
+        </div>
+        <p class="pray-note">Worked out on this phone, so times can differ by a minute or two. Follow the Haram's adhan.</p>
+      </div>
+      <div class="learn" id="learnCard">
+        <div class="pray-top"><span class="k">Duas you have learned</span><small id="learnCount"></small></div>
+        <div class="bar" aria-hidden="true"><i id="learnBar"></i></div>
+        <div class="learn-next"><span id="learnNext"></span><button type="button" class="ghost" id="learnGo">Practise it</button></div>
+      </div>
+      <details class="trip-set">
+        <summary>Your trip and listener</summary>
+        <div class="trip-fields">
+          <label>Depart<input type="date" id="tripStart"></label>
+          <label>Return<input type="date" id="tripEnd"></label>
+          <div class="full lang-row"><span>App language</span><div class="seg" id="langSeg"><button type="button" data-lang="en">English</button><button type="button" data-lang="ur" lang="ur">اردو</button></div></div>
+          <label class="full">Who repeats after the reciter<input type="text" id="listenerName" placeholder="For example Ammi" autocomplete="off" maxlength="24"></label>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section data-view="umrah" data-tab="guide" id="journey">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Step by step</p>
@@ -434,14 +669,14 @@ footer a{color:#e2c06d}
         <p class="callout">"One Umrah to the next is an expiation for the sins between them." (Bukhari, Muslim)</p>
       </div>
 
-      <div class="listen" aria-labelledby="listenH">
-        <h3 id="listenH">Listening settings</h3>
+      <details class="listen">
+        <summary><h3 id="listenH">Listening settings</h3><span class="listen-sum" id="listenSum"></span></summary>
         <div class="opts">
           <div class="opt"><span>Speed</span><div class="seg" data-setting="rate">
             <button type="button" data-v="0.55">Slow</button><button type="button" data-v="0.8">Normal</button></div></div>
           <div class="opt"><span>Repeat</span><div class="seg" data-setting="repeat">
             <button type="button" data-v="1">1×</button><button type="button" data-v="3">3×</button><button type="button" data-v="7">7×</button><button type="button" data-v="0">Non-stop</button></div></div>
-          <div class="opt"><span>Pause for her to repeat</span><div class="seg" data-setting="gap">
+          <div class="opt"><span id="pauseLbl">Pause for the listener to repeat</span><div class="seg" data-setting="gap">
             <button type="button" data-v="0">Off</button><button type="button" data-v="3">3 sec</button><button type="button" data-v="turn">Her turn</button></div></div>
           <div class="opt"><span>Read</span><div class="seg" data-setting="mode">
             <button type="button" data-v="line">Line by line</button><button type="button" data-v="whole">Whole dua</button></div></div>
@@ -451,15 +686,50 @@ footer a{color:#e2c06d}
           <label class="tog"><input type="checkbox" id="showUr" checked> Urdu</label>
           <label class="tog"><input type="checkbox" id="showEn" checked> English</label>
           <label class="tog"><input type="checkbox" id="useRec" checked> Use recorded voice when added</label>
+          <label class="tog"><input type="checkbox" id="foldDuas" checked> Fold duas to one line</label>
         </div>
-        <p class="notice" id="voiceNote"><strong>Tip for learning:</strong> choose <b>Slow</b>, <b>Line by line</b> and <b>Her turn</b>. The reciter says one line, then the app waits while your mother says it back, then moves to the next line.<br><span class="src">Recitations: Quranic duas by Sheikh Mishary Rashid Alafasy; Sunnah duas from the Hisn al-Muslim audio collection. Real voices, saved for offline use.</span></p>
-      </div>
+        <p class="notice" id="voiceNote"><strong>Tip for learning:</strong> choose <b>Slow</b>, <b>Line by line</b> and <b>Her turn</b>. The reciter says one line, then the app waits while the listener says it back, then moves to the next line.<br><span class="src">Recitations: Quranic duas by Sheikh Mishary Rashid Alafasy; Sunnah duas from the Hisn al-Muslim audio collection. Real voices, saved for offline use.</span></p>
+      </details>
 
       <div class="timeline" id="steps"></div>
     </div>
   </section>
 
-  <section data-view="umrah" id="kaaba-map">
+  <section data-view="any" data-tab="tawaf" id="counter">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">In the Haram</p>
+        <h2>Tawaf and Sa'i, step by step</h2>
+        <p>Open a guide when you start. Each round is one screen with its duas and recitations. Tap the big button once each time you finish a round: the count is saved even if the screen locks.</p>
+      </div>
+      <div class="g-options">
+        <button type="button" class="g-opt" data-guided="tawaf"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a54d" stroke-width="2" stroke-dasharray="4 4"/><rect x="14" y="14" width="20" height="20" fill="#060707" stroke="#c9a54d" stroke-width="1.5" transform="rotate(45 24 24)"/><circle cx="45" cy="24" r="3" fill="#f3d27e"/></svg><b>Guided Tawaf</b><small data-guided-status="tawaf">7 rounds · one tap per round · the duas for each part</small></button>
+        <button type="button" class="g-opt" data-guided="sai"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="40" rx="5" fill="none" stroke="#c9a54d" stroke-width="2"/><rect x="17" y="20" width="14" height="3" fill="#5cb88f"/><rect x="17" y="26" width="14" height="3" fill="#5cb88f"/><path d="M15,44 q9,-9 18,0z M15,4 q9,9 18,0z" fill="#c9a54d"/><circle cx="24" cy="34" r="3.5" fill="#f3d27e"/></svg><b>Guided Sa'i</b><small data-guided-status="sai">7 trips · one tap per trip · duas for Safa, Marwah and walking</small></button>
+      </div>
+      <div class="counter-launch">
+        <button type="button" class="cl" data-rc="tawaf"><b>Count Tawaf rounds</b><small>One big button, a buzz each round</small><span id="clTawaf"></span></button>
+        <button type="button" class="cl" data-rc="sai"><b>Count Sa'i laps</b><small>Shows which way you are walking</small><span id="clSai"></span></button>
+      </div>
+      <div class="counter" hidden>
+        <svg id="kaabaRing" viewBox="0 0 260 260" role="img" aria-label="Round progress"></svg>
+        <div class="side">
+          <div class="seg wide" id="cMode">
+            <button type="button" data-v="tawaf" aria-pressed="true">Tawaf</button>
+            <button type="button" data-v="sai" aria-pressed="false">Sa'i</button>
+          </div>
+          <p class="cstatus" id="cStatus" aria-live="polite"></p>
+          <button class="big-btn" id="cAdd" type="button"></button>
+          <div class="crow">
+            <button class="ghost" id="cUndo" type="button">Undo last</button>
+            <button class="ghost" id="cReset" type="button">Start again</button>
+            <button class="ghost" id="cDua" type="button">Play Rabbana atina</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="any" data-tab="tawaf" id="kaaba-map">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">کعبہ کا نقشہ · Map</p>
@@ -515,7 +785,7 @@ footer a{color:#e2c06d}
     </div>
   </section>
 
-  <section data-view="umrah" id="more-duas" style="background:var(--surface-2)">
+  <section data-view="any" data-tab="duas" id="more-duas">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Keep these with you</p>
@@ -526,32 +796,9 @@ footer a{color:#e2c06d}
     </div>
   </section>
 
-  <section data-view="umrah" id="counter">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">In the Haram</p>
-        <h2>Tawaf and Sa'i, step by step</h2>
-        <p>Open a guide when you start. Each round is one screen with its duas and recitations. Tap the big button once each time you finish a round: the count is saved even if the screen locks.</p>
-      </div>
-      <div class="g-options">
-        <button type="button" class="g-opt" data-guided="tawaf"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a54d" stroke-width="2" stroke-dasharray="4 4"/><rect x="14" y="14" width="20" height="20" fill="#060707" stroke="#c9a54d" stroke-width="1.5" transform="rotate(45 24 24)"/><circle cx="45" cy="24" r="3" fill="#f3d27e"/></svg><b>Guided Tawaf</b><small data-guided-status="tawaf">7 rounds · one tap per round · the duas for each part</small></button>
-        <button type="button" class="g-opt" data-guided="sai"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="40" rx="5" fill="none" stroke="#c9a54d" stroke-width="2"/><rect x="17" y="20" width="14" height="3" fill="#5cb88f"/><rect x="17" y="26" width="14" height="3" fill="#5cb88f"/><path d="M15,44 q9,-9 18,0z M15,4 q9,9 18,0z" fill="#c9a54d"/><circle cx="24" cy="34" r="3.5" fill="#f3d27e"/></svg><b>Guided Sa'i</b><small data-guided-status="sai">7 trips · one tap per trip · duas for Safa, Marwah and walking</small></button>
-      </div>
-    </div>
-  </section>
 
-  <section data-view="umrah" id="places" style="background:var(--surface-2)">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Ziyarat</p>
-        <h2>Holy places in Makkah</h2>
-        <p>Places inside the Haram you will see during Umrah, and places to visit in and around Makkah. Madinah has its own guide: tap Madinah at the top.</p>
-      </div>
-      <div id="placeList"></div>
-    </div>
-  </section>
 
-  <section data-view="umrah" id="prepare">
+  <section data-view="any" data-tab="prepare" id="prepare">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Before tomorrow</p>
@@ -601,23 +848,33 @@ footer a{color:#e2c06d}
       <div class="panel" style="margin-top:16px">
         <h3>Keep these on your phone</h3>
         <p style="color:var(--muted)"><a href="https://umrah.nusuk.sa/Journey" target="_blank" rel="noopener">Nusuk: official Umrah steps and permits</a> · <a href="https://my.gov.sa/en/services/2674798" target="_blank" rel="noopener">Digital Mutawwif: 170+ duas with audio</a></p>
-        <p style="color:var(--muted)">Wheelchairs and electric carts are available inside the Haram for Tawaf and Sa'i, which can help your mother on busy days.</p>
+        <p style="color:var(--muted)">Wheelchairs and electric carts are available inside the Haram for Tawaf and Sa'i, which help on busy days.</p>
       </div>
     </div>
   </section>
-  <section data-view="madinah" id="madinah" hidden>
+  <section data-view="umrah" data-tab="prepare" id="places">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ziyarat</p>
+        <h2>Holy places in Makkah</h2>
+        <p>Places inside the Haram you will see during Umrah, and places to visit in and around Makkah. Madinah has its own guide: tap Madinah at the top.</p>
+      </div>
+      <div id="placeList"></div>
+    </div>
+  </section>
+  <section data-view="madinah" data-tab="guide" id="madinah" hidden>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ziyarat · المدينة المنورة</p>
         <h2>Your visit to Madinah</h2>
         <p>Madinah is not part of the Umrah and needs no Ihram. These steps follow a typical visit, with the duas for each place. Go at your own pace: there is no fixed order.</p>
       </div>
-      <div class="guide-note"><p>Everyday duas for forgiveness, parents, family and stress are in the Umrah guide under More duas.</p><a class="ghost" href="#more-duas">Open More duas</a></div>
+      <div class="guide-note"><p>Everyday duas for forgiveness, parents, family and stress are in the Duas tab.</p><a class="ghost" href="#more-duas">Open More duas</a></div>
       <div class="timeline" id="mSteps"></div>
     </div>
   </section>
 
-  <section data-view="madinah" id="madinah-places" style="background:var(--surface-2)" hidden>
+  <section data-view="madinah" data-tab="prepare" id="madinah-places" hidden>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ziyarat</p>
@@ -629,7 +886,15 @@ footer a{color:#e2c06d}
   </section>
 </main>
 
-<footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="#tab-home" data-tab-go="home" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a href="#tab-guide" data-tab-go="guide" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Guide</a>
+  <a href="#tab-duas" data-tab-go="duas" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>Duas</a>
+  <a href="#tab-tawaf" data-tab-go="tawaf" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6"/></svg></span>Tawaf &amp; Sa'i</a>
+  <a href="#tab-prepare" data-tab-go="prepare" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg></span>Prepare</a>
+</nav>
+
+<footer data-tab="home" data-view="any">
   <div class="wrap" style="display:grid;gap:10px">
     <p class="ar-f">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
     <p>May Allah accept your Umrah, forgive your sins and answer your duas. Ameen.</p>
@@ -707,6 +972,44 @@ footer a{color:#e2c06d}
     </button>
     <button class="g-next" id="gNext" type="button"></button>
   </div>
+</div>
+
+
+<!-- if we get separated -->
+<div class="lost" id="lost" hidden role="dialog" aria-modal="true" aria-labelledby="lostTitle">
+  <div class="lost-top">
+    <button class="icon-btn" id="lostClose" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="ghost" id="lostEdit" type="button" style="color:#111;border-color:#c9c4b6">Edit details</button>
+  </div>
+  <div id="lostShow">
+    <div class="lost-head">
+      <span class="ar" lang="ar">أنا تائه، أرجو مساعدتي</span>
+      <span class="ur" lang="ur">مجھے راستہ نہیں مل رہا، براہ کرم میری مدد کریں</span>
+      <span class="en" id="lostTitle">I am lost. Please help me.</span>
+    </div>
+    <div class="lost-rows" id="lostRows"></div>
+  </div>
+  <form class="lost-form" id="lostForm" hidden>
+    <label>Name<input name="name" autocomplete="off" maxlength="60"></label>
+    <label>Hotel name and street<input name="hotel" autocomplete="off" maxlength="120"></label>
+    <label>Phone number<input name="phone" type="tel" autocomplete="off" maxlength="30"></label>
+    <label>Second phone (group leader or family)<input name="phone2" type="tel" autocomplete="off" maxlength="30"></label>
+    <label>Meeting point <small>for example Gate 79, King Fahd Gate</small><input name="meet" autocomplete="off" maxlength="80"></label>
+    <p style="color:#666;font-size:.85rem;margin:0">Saved on this phone only. Nothing is sent anywhere.</p>
+    <div class="lost-actions"><button class="btn" type="submit" style="background:#0b3d2a;color:#fff;border-color:#0b3d2a">Save card</button></div>
+  </form>
+</div>
+
+<!-- Tawaf / Sa'i round counter -->
+<div class="rc" id="rc" hidden role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+  <div class="rc-top">
+    <button class="icon-btn" id="rcClose" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="rc-ttl"><b id="rcTitle">Tawaf counter</b><small>Saved on this phone · screen stays on</small></div>
+    <span style="width:48px"></span>
+  </div>
+  <div class="seg" id="rcMode"><button type="button" data-v="tawaf">Tawaf</button><button type="button" data-v="sai">Sa'i</button></div>
+  <div class="rc-body" id="rcBody" aria-live="polite"></div>
+  <div class="rc-bottom" id="rcBottom"></div>
 </div>
 
 <input type="file" id="fileIn" accept="audio/*" capture hidden>
@@ -1045,7 +1348,7 @@ const byId = Object.fromEntries(D.map(d=>[d.id,d]));
 const AUDIO = {"travel":{"n":2},"ride":{"n":7},"talbiyah":{"n":4},"enter":{"n":4},"exit":{"n":3},"kaaba":{"n":2},"tawafStart":{"n":1},"rabbana":{"n":3},"maqam":{"n":1},"zamzam":{"n":3},"safaVerse":{"n":4},"safaDhikr":{"n":5},"durood":{"n":6},"istighfar":{"n":3},"forgive":{"n":1},"parents":{"n":1},"family":{"n":1},"ease":{"n":2},"knowledge":{"n":1},"hasbun":{"n":1},"taqabbal":{"n":2},"tuzigh":{"n":2},"zalamna":{"n":1},"ibrahimDua":{"n":3},"jannah":{"n":2},"afiyah":{"n":2},"yaHayyu":{"n":3},"ainni":{"n":1},"sayyid":{"n":6},"karb":{"n":3},"janazah":{"n":5},"pain":{"n":2},"fatir":{"n":2},"baqi":{"n":4}};
 
 const STEPS = [
- {t:"Before leaving home",p:"Your home in Pakistan · 3 November",
+ {t:"Before leaving home",p:"Your home in Pakistan",
   b:"Remove unwanted hair, trim your nails, take a ghusl and put perfume on your body (not on the Ihram cloth). Men can put on the Ihram sheets at home if that is easier. Pray two rak'ahs before leaving and ask Allah for ease and acceptance. Ask family to forgive you and settle any debts.",
   tips:["Before leaving, recite Ayatul Kursi, Surah al-Ikhlas, al-Falaq and an-Nas once","Take one thing at a time. Leave ego and temper at home and be patient with crowds","Set daily goals: Quran, nafl salah, duas, tasbeeh and quiet reflection","Carry a light backpack: cash, a small Quran, a dua book, a light prayer mat, tissues and snacks","Keep passport, visa and the Nusuk app ready"],duas:["travel","ride"]},
  {t:"At the Miqat: entering Ihram",p:"On the plane before Jeddah, or Dhul Hulaifah from Madinah",
@@ -1154,7 +1457,9 @@ const ls = {
   get(k,d){try{const v=localStorage.getItem("umrah:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem("umrah:"+k,JSON.stringify(v))}catch(e){}}
 };
-const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true}, ls.get("settings",{}));
+const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true,fold:true,asr:"1",name:"",tripStart:"",tripEnd:""}, ls.get("settings",{}));
+// Older versions saved sample dates (3 Nov to 1 Dec 2026) as defaults; drop them so only dates the user enters show.
+if(S.tripStart==="2026-11-03"&&S.tripEnd==="2026-12-01"){S.tripStart="";S.tripEnd=""}
 function saveS(){ls.set("settings",S)}
 
 /* recordings in IndexedDB, mirrored in memory so playback starts inside the tap */
@@ -1177,8 +1482,8 @@ function card(d){
   const tagCls = d.tag==="Sunnah"||d.tag==="Quran" ? "badge sunnah":"badge";
   const first=!seenCards.has(d.id); seenCards.add(d.id);   // a dua can appear in both guides; only the first copy gets the id
   return `<article class="dua reveal${REC[d.id]?" has-rec":""}${AUDIO[d.id]?"":" no-audio"}"${first?` id="dua-${d.id}"`:""} data-id="${d.id}">
-   <div class="dua-top"><div><h4>${esc(d.title)}</h4><p class="when">${esc(d.when)}</p></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="${tagCls}">${esc(d.tag)}</span><span class="badge rec-badge">Recorded voice</span></div></div>
+   <div class="dua-top"><button type="button" class="dua-toggle" aria-expanded="false"><h4>${esc(d.title)}</h4><p class="when">${esc(d.when)}</p><p class="ar-peek" lang="ar">${d.lines[0].ar}</p></button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="${tagCls}">${esc(d.tag)}</span><span class="badge rec-badge">Recorded voice</span><span class="badge learned-badge">Learned</span><span class="chev" aria-hidden="true"></span></div></div>
    <div class="ar" lang="ar">${d.lines.map((l,i)=>`<span class="ln" data-i="${i}">${l.ar}</span>`).join("")}</div>
    <div class="ro">${d.lines.map((l,i)=>`<span class="ln" data-i="${i}">${esc(l.ro)}</span>`).join("")}</div>
    <p class="ur" lang="ur">${d.ur}</p>
@@ -1189,6 +1494,7 @@ function card(d){
      <span class="noaud">Short words, no recording. Read it aloud.</span>
      <span class="count" aria-live="polite"></span><span class="turn">Now you say it</span>
      <span style="flex:1"></span>
+     <button type="button" class="ghost" data-act="learn" aria-pressed="false">Learned</button>
      <button type="button" class="ghost" data-act="practice">${ICON_EXP}Big screen</button>
      <button type="button" class="ghost" data-act="rec">${ICON_MIC}Voice</button>
    </div>
@@ -1227,29 +1533,45 @@ const ORDERS = {
   umrah:[...stepIds(STEPS), ...D.filter(d=>d.g).map(d=>d.id)],
   madinah:[...new Set(stepIds(MSTEPS))]
 };
-let view="umrah";
+let view=ls.get("view","umrah")==="madinah"?"madinah":"umrah";
 /* the practice list follows the open guide; a dua opened from the other guide uses that guide's list */
 const orderFor = id => ORDERS[view].includes(id) ? ORDERS[view] : (ORDERS.umrah.includes(id) ? ORDERS.umrah : ORDERS.madinah);
 
 /* ---------------- settings UI ---------------- */
+const SEG_TXT={rate:{"0.55":"Slow","0.8":"Normal"},repeat:{"1":"1×","3":"3×","7":"7×","0":"Non-stop"},mode:{line:"Line by line",whole:"Whole dua"}};
+function turnLabel(){const n=(S.name||"").trim();return n?n+"'s turn":"Listener's turn"}
+function applyName(){
+  const n=(S.name||"").trim();
+  document.querySelectorAll('.seg[data-setting="gap"] button[data-v="turn"]').forEach(b=>b.textContent=turnLabel());
+  document.getElementById("pauseLbl").textContent = n?`Pause for ${n} to repeat`:"Pause for the listener to repeat";
+}
+function syncSum(){
+  const g=S.gap==="turn"?turnLabel():(+S.gap>0?S.gap+" sec pause":"No pause");
+  document.getElementById("listenSum").textContent=[SEG_TXT.rate[S.rate],SEG_TXT.repeat[S.repeat],SEG_TXT.mode[S.mode],g].filter(Boolean).join(" · ");
+}
 function syncSegs(){
   document.querySelectorAll(".seg[data-setting]").forEach(seg=>{
     const k=seg.dataset.setting;
     seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===String(S[k]))));
   });
+  syncSum();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest(".seg[data-setting] button"); if(!b) return;
-  S[b.parentElement.dataset.setting]=b.dataset.v; saveS(); syncSegs();
+  S[b.parentElement.dataset.setting]=b.dataset.v; saveS(); syncSegs(); if(b.parentElement.dataset.setting==="asr"&&FEAT) updPrayer();
 });
 const tg=[["showRo","ro","hide-ro"],["showUr","ur","hide-ur"],["showEn","en","hide-en"]];
 tg.forEach(([id,k,cls])=>{const el=document.getElementById(id);el.checked=S[k];document.body.classList.toggle(cls,!S[k]);
   el.addEventListener("change",()=>{S[k]=el.checked;saveS();document.body.classList.toggle(cls,!S[k])})});
+const foldEl=document.getElementById("foldDuas");foldEl.checked=S.fold;document.body.classList.toggle("fold-duas",S.fold);
+foldEl.addEventListener("change",()=>{S.fold=foldEl.checked;saveS();document.body.classList.toggle("fold-duas",S.fold)});
+function setOpen(c,on){c.classList.toggle("open",on);const t=c.querySelector(".dua-toggle");if(t)t.setAttribute("aria-expanded",String(on))}
+document.addEventListener("click",e=>{const t=e.target.closest(".dua-toggle");if(!t)return;const c=t.closest(".dua");setOpen(c,!c.classList.contains("open"))});
 const useRec=document.getElementById("useRec");useRec.checked=S.rec;useRec.addEventListener("change",()=>{S.rec=useRec.checked;saveS()});
 function applySize(){const base=window.matchMedia("(max-width:720px)").matches?1.85:2.1;document.documentElement.style.setProperty("--ar-size",(base+S.size*0.3).toFixed(2)+"rem")}
 document.getElementById("bigger").onclick=()=>{S.size=Math.min(5,S.size+1);saveS();applySize()};
 document.getElementById("smaller").onclick=()=>{S.size=Math.max(-2,S.size-1);saveS();applySize()};
-applySize(); syncSegs();
+applyName(); applySize(); syncSegs();
 
 /* ---------------- recitations ---------------- */
 /* Every dua plays a real human recitation, never a computer voice.
@@ -1401,9 +1723,10 @@ views.add((ev,s,x)=>{
 document.addEventListener("click",e=>{
   const b=e.target.closest(".dua [data-act]"); if(!b) return;
   const id=b.closest(".dua").dataset.id, act=b.dataset.act;
-  if(act==="play"){ if(session&&session.id===id) stop(); else play(id); }
+  if(act==="play"){ if(session&&session.id===id) stop(); else { setOpen(b.closest(".dua"),true); ls.set("lastDua",id); updContinue(); play(id); } }
   if(act==="practice") openPractice(id);
   if(act==="rec") toggleRecPanel(b.closest(".dua"));
+  if(act==="learn") toggleLearned(id);
 });
 
 /* ---------------- voice recordings ---------------- */
@@ -1491,6 +1814,51 @@ views.add((ev,s,x)=>{
     if(x!=="done")pMeta.textContent="Stopped. Press play to listen again.";
     if(x==="done")pMeta.innerHTML=`Done · played <b>${s.count}</b> ${s.count===1?"time":"times"}. Swipe for the next dua.`}
 });
+
+/* ---------------- tawaf / sa'i counter ---------------- */
+const C=Object.assign({mode:"tawaf",tawaf:0,sai:0},ls.get("counter",{}));
+const ring=document.getElementById("kaabaRing");
+function arcPath(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function drawCounter(){
+  const n=C[C.mode], cx=130, cy=130, r=104, seg=2*Math.PI/7, gapA=.09;
+  let h="";
+  for(let i=0;i<7;i++){
+    // anticlockwise from the Black Stone corner (bottom-right of the drawing)
+    const start=Math.PI/4 - i*seg - gapA/2, end=start - seg + gapA;
+    h+=`<path class="seg-arc${i<n?" done":(i===n?" next":"")}" d="${arcPath(cx,cy,r,start,end)}"/>`;
+  }
+  if(C.mode==="tawaf"){
+    h+=`<g transform="translate(130 130) rotate(-8)"><rect x="-42" y="-46" width="84" height="92" fill="#0d0e0f" stroke="var(--gold-bright)" stroke-width="1"/><rect x="-42" y="-28" width="84" height="9" fill="#c9a54d"/><circle cx="40" cy="44" r="5" fill="var(--gold-bright)"/></g>`;
+  }else{
+    h+=`<text x="130" y="96" text-anchor="middle" class="csub">${n%2===0?"AT SAFA":"AT MARWAH"}</text>`;
+  }
+  h+=`<text x="130" y="${C.mode==="tawaf"?236:148}" text-anchor="middle" class="cnum" ${C.mode==="tawaf"?'style="font-size:30px"':""}>${n} / 7</text>`;
+  ring.innerHTML=h;
+  const st=document.getElementById("cStatus"), add=document.getElementById("cAdd");
+  if(C.mode==="tawaf"){
+    st.innerHTML = n>=7 ? `<strong>Tawaf complete</strong>Cover both shoulders, pray 2 rak'ahs at Maqam Ibrahim, then drink Zamzam.`
+      : `<strong>Round ${n+1} of 7</strong>${n===0?"Start at the Black Stone: Bismillahi, Allahu Akbar.":"Keep the Kaaba on your left."}`;
+    add.textContent = n>=7?"All 7 rounds done":"I reached the Black Stone";
+  }else{
+    const from=n%2===0?"Safa":"Marwah", to=n%2===0?"Marwah":"Safa";
+    st.innerHTML = n>=7 ? `<strong>Sa'i complete</strong>You finished at Marwah. Now cut or shave your hair.`
+      : `<strong>Trip ${n+1} of 7</strong>Walk from ${from} to ${to}.`;
+    add.textContent = n>=7?"All 7 trips done":"I arrived at "+to;
+  }
+  add.disabled=n>=7;
+  document.querySelectorAll("#cMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===C.mode)));
+  document.getElementById("cDua").textContent = C.mode==="tawaf"?"Play Rabbana atina":"Play Safa dhikr";
+  ls.set("counter",C);
+  if(typeof updLaunch==="function") updLaunch();
+}
+document.getElementById("cMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;C.mode=b.dataset.v;resetArm=false;drawCounter()});
+document.getElementById("cAdd").onclick=()=>{if(C[C.mode]<7){C[C.mode]++;rcTimes(C.mode).push(Date.now());try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}drawCounter()}};
+document.getElementById("cUndo").onclick=()=>{if(C[C.mode]>0){C[C.mode]--;rcTimes(C.mode).pop();drawCounter()}};
+let resetArm=false;const cReset=document.getElementById("cReset");
+cReset.onclick=()=>{if(!resetArm){resetArm=true;cReset.textContent="Tap again to reset";setTimeout(()=>{resetArm=false;cReset.textContent="Start again"},3000);return}
+  C[C.mode]=0;rcTimes(C.mode).length=0;resetArm=false;cReset.textContent="Start again";drawCounter()};
+document.getElementById("cDua").onclick=()=>{const id=C.mode==="tawaf"?"rabbana":"safaDhikr"; if(session&&session.id===id)stop(); else play(id)};
+drawCounter();
 
 /* ---------------- guided Tawaf and Sa'i ---------------- */
 /* One screen per round (Tawaf) or trip (Sa'i). Each screen has up to three parts of the
@@ -1704,13 +2072,49 @@ cl.addEventListener("change",e=>{const id=e.target.dataset.id;e.target.checked?d
 updCheck();
 
 /* ---------------- trip status ---------------- */
-(function(){
-  const start=new Date(2026,10,3), end=new Date(2026,11,1), now=new Date(); now.setHours(0,0,0,0);
+const fmtDay = d => d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const parseDay = v => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||""); return m?new Date(+m[1],+m[2]-1,+m[3]):null; };
+function updTrip(){
+  const start=parseDay(S.tripStart), end=parseDay(S.tripEnd), now=new Date(); now.setHours(0,0,0,0);
   const day=864e5, el=document.getElementById("tripStatus");
+  document.getElementById("tripChips").hidden = !start && !end;
+  document.getElementById("depChip").hidden = !start; document.getElementById("retChip").hidden = !end;
+  document.getElementById("depDate").textContent = start?fmtDay(start):"";
+  document.getElementById("retDate").textContent = end?fmtDay(end):"";
+  el.hidden = !start||!end||end<start;
+  if(el.hidden){el.innerHTML="";return;}
+  const total=Math.round((end-start)/day)+1;
   if(now<start){const n=Math.round((start-now)/day); el.innerHTML=n===1?"<strong>Departs tomorrow</strong>":`Departs in <strong>${n} days</strong>`;}
-  else if(now<=end){el.innerHTML=`Day <strong>${Math.round((now-start)/day)+1}</strong> of 29`;}
+  else if(now<=end){el.innerHTML=`Day <strong>${Math.round((now-start)/day)+1}</strong> of ${total}`;}
   else el.innerHTML="<strong>Umrah Mubarak</strong>";
+}
+(function(){
+  const a=document.getElementById("tripStart"), b=document.getElementById("tripEnd"), n=document.getElementById("listenerName");
+  a.value=S.tripStart||""; b.value=S.tripEnd||""; n.value=S.name||"";
+  a.addEventListener("change",()=>{S.tripStart=a.value;saveS();updTrip()});
+  b.addEventListener("change",()=>{S.tripEnd=b.value;saveS();updTrip()});
+  n.addEventListener("input",()=>{S.name=n.value;saveS();applyName();syncSum()});
+  updTrip();
 })();
+
+/* ---------------- continue card on Home ---------------- */
+function updContinue(){
+  const id=ls.get("lastDua",null), d=id&&byId[id], card=document.getElementById("continueCard");
+  const find=(list,prefix)=>{const i=list.findIndex(s=>s.duas.includes(id)||(s.more&&s.more.ids.includes(id)));return i<0?null:{i,list,prefix}};
+  const hit=d&&(find(STEPS,"step")||find(MSTEPS,"mstep"));
+  if(d){
+    card.href="#"+(document.getElementById("dua-"+id)?"dua-"+id:(hit?hit.prefix+"-"+(hit.i+1):"more-duas"));
+    document.getElementById("contStep").textContent=hit?`Step ${hit.i+1} of ${hit.list.length}`:"More duas";
+    document.getElementById("contTitle").textContent=d.title;
+    document.getElementById("contNote").textContent=hit?hit.list[hit.i].t:"Last dua you listened to";
+  }else{
+    const m=view==="madinah", list=m?MSTEPS:STEPS;
+    card.href=m?"#mstep-1":"#step-1";
+    document.getElementById("contStep").textContent=`Step 1 of ${list.length}`;
+    document.getElementById("contTitle").textContent=list[0].t;
+    document.getElementById("contNote").textContent="Start with the first step";
+  }
+}
 
 /* ---------------- hero star pattern ---------------- */
 (function(){
@@ -1770,19 +2174,31 @@ const NAV = {
   umrah:[["#journey","Steps"],["#kaaba-map","Kaaba map"],["#more-duas","More duas"],["#counter","Tawaf & Sa'i"],["#places","Makkah places"],["#prepare","Ihram & checklist"]],
   madinah:[["#madinah","Madinah steps"],["#madinah-places","Places & etiquette"]]
 };
+const TABS=["home","guide","duas","tawaf","prepare"];
+let tab = TABS.includes(ls.get("tab","home")) ? ls.get("tab","home") : "home";
+function applyVisibility(){
+  document.querySelectorAll("[data-tab]").forEach(sec=>{ const v=sec.dataset.view; sec.hidden = !(sec.dataset.tab===tab && (!v || v==="any" || v===view)); });
+  document.querySelectorAll(".tabbar [data-tab-go]").forEach(a=>a.setAttribute("aria-current", a.dataset.tabGo===tab?"page":"false"));
+  ls.set("tab",tab);
+}
 function setView(v){
   view = v==="madinah" ? "madinah" : "umrah";
-  document.querySelectorAll("[data-view]").forEach(sec=>{ sec.hidden = sec.dataset.view!==view; });
+  applyVisibility(); updContinue(); if(FEAT){updPrayer();updLearned();cityQibla();}
   document.querySelectorAll(".view-switch [data-go]").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.go===view)));
   document.getElementById("navLinks").innerHTML = NAV[view].map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("");
   ls.set("view",view);
 }
-function viewOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-view]"); return sec?sec.dataset.view:null; }
+function viewOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-view]"); const v=sec&&sec.dataset.view; return v==="umrah"||v==="madinah"?v:null; }
+function tabOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-tab]"); return sec?sec.dataset.tab:null; }
 function route(scroll){
   const h=location.hash.slice(1);
-  const v = (h==="umrah"||h==="madinah") ? h : (viewOf(h) || ls.get("view","umrah"));
+  if(h.startsWith("tab-") && TABS.includes(h.slice(4))){ tab=h.slice(4); setView(view); if(scroll) window.scrollTo(0,0); return; }
+  const v = (h==="umrah"||h==="madinah") ? h : (viewOf(h) || (h?view:ls.get("view","umrah")));
   if(v!==view) stop();
+  if(h!=="umrah" && h!=="madinah" && tabOf(h)) tab=tabOf(h);
+  if((h==="umrah"||h==="madinah") && (tab==="duas"||tab==="tawaf")) tab="guide";
   setView(v);
+  const dua=h.startsWith("dua-")&&document.getElementById(h); if(dua) setOpen(dua,true);
   if(!scroll) return;
   const target = (h==="umrah"||h==="madinah") ? document.querySelector(`[data-view="${view}"]:not([hidden])`) : document.getElementById(h);
   if(target) target.scrollIntoView({behavior:"auto",block:"start"});
@@ -1795,6 +2211,229 @@ document.addEventListener("click",e=>{
 addEventListener("hashchange",()=>route(true));
 route(!!location.hash);
 if(location.hash&&document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>route(true));
+
+
+var FEAT=false;
+/* ---------------- prayer times (worked out on the phone, Umm al-Qura method) ---------------- */
+const CITY={umrah:{name:"Makkah",lat:21.4225,lng:39.8262},madinah:{name:"Madinah",lat:24.4672,lng:39.6111}};
+const KAABA={lat:21.422487,lng:39.826206};
+const dtr=d=>d*Math.PI/180, rtd=r=>r*180/Math.PI;
+const fixA=a=>{a=a-360*Math.floor(a/360);return a<0?a+360:a}, fixH=h=>{h=h-24*Math.floor(h/24);return h<0?h+24:h};
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+0.98560028*D),q=fixA(280.459+0.98564736*D),L=fixA(q+1.915*Math.sin(dtr(g))+0.020*Math.sin(dtr(2*g))),e=23.439-0.00000036*D;
+  const RA=rtd(Math.atan2(Math.cos(dtr(e))*Math.sin(dtr(L)),Math.cos(dtr(L))))/15;return{decl:rtd(Math.asin(Math.sin(dtr(e))*Math.sin(dtr(L)))),eqt:q/15-fixH(RA)}}
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function prayerTimes(date,lat,lng,asrF){
+  const jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
+  const mid=t=>fixH(12-sunPos(jd+t).eqt);
+  const ang=(a,t,ccw)=>{const d=sunPos(jd+t).decl,n=mid(t);const T=rtd(Math.acos((-Math.sin(dtr(a))-Math.sin(dtr(d))*Math.sin(dtr(lat)))/(Math.cos(dtr(d))*Math.cos(dtr(lat)))))/15;return n+(ccw?-T:T)};
+  const asr=(f,t)=>{const d=sunPos(jd+t).decl;const a=-rtd(Math.atan(1/(f+Math.tan(dtr(Math.abs(lat-d))))));return ang(a,t)};
+  const r={fajr:ang(18.5,5/24,true),sunrise:ang(0.833,6/24,true),dhuhr:mid(12/24),asr:asr(asrF,13/24),maghrib:ang(0.833,18/24)};
+  r.isha=r.maghrib+1.5;
+  for(const k in r) r[k]+=3-lng/15;   // Saudi time is UTC+3
+  return r;
+}
+const PNAMES=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
+const fmtHM=h=>{h=fixH(h);let hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh=(hh+1)%24;mm=0}const ap=hh<12?"AM":"PM";const h12=hh%12||12;return `${h12}:${String(mm).padStart(2,"0")} ${ap}`};
+function saudiNow(){const n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+180)*60000)}  // wall clock in Saudi Arabia
+function updPrayer(){
+  const c=CITY[view], now=saudiNow(), t=prayerTimes(now,c.lat,c.lng,+S.asr||1);
+  const hNow=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  const prayers=PNAMES.filter(([k])=>k!=="sunrise");
+  let next=prayers.find(([k])=>t[k]>hNow), tomorrow=false;
+  if(!next){next=prayers[0];tomorrow=true}
+  let left=(tomorrow?t.fajr+24:t[next[0]])-hNow; const lt=Math.round(left*60), lh=Math.floor(lt/60), lm=lt%60;
+  document.getElementById("prayCity").textContent=`Prayer times · ${c.name}`;
+  document.getElementById("prayDate").textContent=now.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" · Saudi time";
+  document.getElementById("prayNext").innerHTML=`${next[1]} at ${fmtHM(t[next[0]])}<span>in ${lh?lh+" h ":""}${lm} min</span>`;
+  document.getElementById("prayList").innerHTML=PNAMES.map(([k,n])=>`<div class="${k===next[0]&&!tomorrow?"on":""}"><small>${n}</small><b>${fmtHM(t[k])}</b></div>`).join("");
+}
+document.addEventListener("click",e=>{if(e.target.closest('.seg[data-setting="asr"] button')) setTimeout(updPrayer,0)});
+setInterval(updPrayer,30000);
+
+/* Qibla: bearing from where you are to the Kaaba; the compass needs the phone's permission */
+let qiblaDeg=null, heading=null, qiblaSrc="city";
+const bearing=(la,lo)=>{const p1=dtr(la),p2=dtr(KAABA.lat),dl=dtr(KAABA.lng-lo);return fixA(rtd(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))))};
+function drawQibla(){const a=document.getElementById("qiblaArrow"); a.hidden=qiblaDeg==null; if(qiblaDeg==null) return; a.style.transform=`rotate(${(qiblaDeg-(heading||0))}deg)`;}
+function setQibla(la,lo,where){qiblaDeg=bearing(la,lo);
+  document.getElementById("qiblaTxt").textContent=`From ${where}, the Qibla is ${Math.round(qiblaDeg)}° from north${heading==null?". Turn on the compass to point the arrow.":"."}${view==="umrah"?" Inside the Haram, face the Kaaba.":""}`;drawQibla()}
+// Without the user's location: in Makkah the city centre is next to the Kaaba, so a bearing from it means nothing.
+function cityQibla(){if(qiblaSrc==="loc") return; const c=CITY[view];
+  if(view==="umrah"){qiblaDeg=null;drawQibla();document.getElementById("qiblaTxt").textContent="In the Haram, face the Kaaba. Elsewhere in Makkah, tap Use my location for the exact direction from where you are.";}
+  else setQibla(c.lat,c.lng,"the centre of "+c.name)}
+document.getElementById("qiblaBtn").onclick=()=>{const b=document.getElementById("qiblaBox");b.classList.toggle("open");cityQibla()};
+document.getElementById("qiblaLoc").onclick=()=>{if(!navigator.geolocation){document.getElementById("qiblaTxt").textContent="This phone can't share its location here.";return}
+  navigator.geolocation.getCurrentPosition(p=>{qiblaSrc="loc";setQibla(p.coords.latitude,p.coords.longitude,"where you are")},()=>{document.getElementById("qiblaTxt").textContent=view==="umrah"?"Location is off. In the Haram, face the Kaaba. Elsewhere, ask at the hotel or look for the Qibla sticker in your room.":"Location is off, so this uses the centre of Madinah. Ask at the hotel or look for the Qibla sticker in your room for the exact direction."},{enableHighAccuracy:true,timeout:15000})};
+function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==="number") h=e.webkitCompassHeading; else if(e.absolute&&typeof e.alpha==="number") h=360-e.alpha; if(h!=null){heading=h;drawQibla()}}
+document.getElementById("qiblaCompass").onclick=async()=>{
+  try{ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){ if(await DeviceOrientationEvent.requestPermission()!=="granted") return; } }catch(e){return}
+  addEventListener("deviceorientationabsolute",onOrient); addEventListener("deviceorientation",onOrient);
+  document.getElementById("qiblaCompass").textContent="Compass on: hold the phone flat";
+};
+
+/* ---------------- duas you have learned ---------------- */
+const LEARNED=new Set(ls.get("learned",[]));
+const ALL_DUAS=[...new Set([...ORDERS.umrah,...ORDERS.madinah])].filter(id=>byId[id]);
+function updLearned(){
+  document.querySelectorAll(".dua").forEach(c=>{const on=LEARNED.has(c.dataset.id);c.classList.toggle("learned",on);const b=c.querySelector('[data-act="learn"]');if(b){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Learned ✓":"Learned"}});
+  const n=ALL_DUAS.filter(id=>LEARNED.has(id)).length, total=ALL_DUAS.length;
+  document.getElementById("learnCount").textContent=`${n} of ${total}`;
+  document.getElementById("learnBar").style.width=(100*n/total)+"%";
+  const next=ORDERS[view].find(id=>byId[id]&&!LEARNED.has(id)&&hasAudio(id))||ORDERS[view].find(id=>byId[id]&&!LEARNED.has(id));
+  const go=document.getElementById("learnGo");
+  if(next){document.getElementById("learnNext").textContent="Next to learn: "+byId[next].title;go.hidden=false;go.dataset.id=next}
+  else{document.getElementById("learnNext").textContent="Every dua in this guide is learned. Masha'Allah!";go.hidden=true}
+}
+function toggleLearned(id){LEARNED.has(id)?LEARNED.delete(id):LEARNED.add(id);ls.set("learned",[...LEARNED]);updLearned()}
+document.getElementById("learnGo").onclick=e=>openPractice(e.currentTarget.dataset.id);
+
+/* ---------------- if we get separated ---------------- */
+const LOSTF=[["name","Name","الاسم"],["hotel","Hotel","الفندق"],["phone","Phone","رقم الهاتف"],["phone2","Second phone","رقم آخر"],["meet","Meeting point","نقطة اللقاء"]];
+const lostEl=document.getElementById("lost"), lostForm=document.getElementById("lostForm"), lostShow=document.getElementById("lostShow");
+function lostData(){return ls.get("lostCard",{})}
+function renderLost(){
+  const d=lostData(), rows=LOSTF.filter(([k])=>(d[k]||"").trim());
+  document.getElementById("lostRows").innerHTML=rows.length?rows.map(([k,en,ar])=>{const v=esc(d[k].trim());const val=k.startsWith("phone")?`<a href="tel:${v.replace(/[^\d+]/g,"")}">${v}</a>`:v;return `<div class="lost-row"><div class="l"><span>${en}</span><span lang="ar">${ar}</span></div><div class="v">${val}</div></div>`}).join("")
+    :`<p class="lost-empty">Add a name, hotel and phone number first.</p>`;
+}
+function lostMode(edit){lostForm.hidden=!edit;lostShow.hidden=edit;document.getElementById("lostEdit").textContent=edit?"Show card":"Edit details";
+  if(edit){const d=lostData();LOSTF.forEach(([k])=>{lostForm.elements[k].value=d[k]||""})}else renderLost()}
+document.getElementById("openLost").onclick=()=>{lostEl.hidden=false;document.body.style.overflow="hidden";const d=lostData();lostMode(!LOSTF.some(([k])=>(d[k]||"").trim()))};
+document.getElementById("lostClose").onclick=()=>{lostEl.hidden=true;document.body.style.overflow=""};
+document.getElementById("lostEdit").onclick=()=>lostMode(lostForm.hidden);
+lostForm.addEventListener("submit",e=>{e.preventDefault();const d={};LOSTF.forEach(([k])=>{d[k]=lostForm.elements[k].value.trim()});ls.set("lostCard",d);lostMode(false)});
+
+/* ---------------- round counter (shares the saved count with the old counter) ---------------- */
+const RC={el:document.getElementById("rc"),mode:"tawaf",armed:0,armT:null,wake:null,resumeOk:{}};
+function rcTimes(m){C.times=C.times||{tawaf:[],sai:[]};C.times[m]=C.times[m]||[];return C.times[m]}
+const hm=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"});
+const agoTxt=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m===1?"1 minute ago":m<60?m+" minutes ago":Math.round(m/60)+" h ago"};
+let actx=null;
+function rcFeedback(){try{navigator.vibrate&&navigator.vibrate([70,40,70])}catch(e){}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.3)}catch(e){}}
+function ringSVG(done,cur){const seg=2*Math.PI/7,gap=.10,r=111,c=125;let h="";for(let i=0;i<7;i++){const a0=-Math.PI/2+i*seg+gap/2,a1=a0+seg-gap;const p=a=>[(c+r*Math.cos(a)).toFixed(1),(c+r*Math.sin(a)).toFixed(1)];const[x0,y0]=p(a0),[x1,y1]=p(a1);
+  const st=i<done?'stroke="#e2c06d"':i===cur?'stroke="#e2c06d" stroke-opacity=".35"':'stroke="#fff" stroke-opacity=".12"';h+=`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" fill="none" ${st} stroke-width="14" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 250 250" aria-hidden="true">${h}</svg>`}
+const saiDir=n=>n%2===0?["Safa","Marwah"]:["Marwah","Safa"];  // n = laps done
+function rcRender(view_){
+  const m=RC.mode,n=C[m],T=rcTimes(m),tw=m==="tawaf",word=tw?"Round":"Lap",body=document.getElementById("rcBody"),bot=document.getElementById("rcBottom");
+  document.getElementById("rcTitle").textContent=tw?"Tawaf counter":"Sa'i counter";
+  document.querySelectorAll("#rcMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===m)));
+  const dots=`<div class="rc-dots">${[0,1,2,3,4,5,6].map(i=>`<div class="${i<n?"done":i===n?"now":""}"><b>${i+1}</b><small>${i<n&&T[i]?hm(T[i]):i===n?"now":""}</small></div>`).join("")}</div>`;
+  if(n>=7){
+    body.innerHTML=`<div class="rc-check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0d0e0f" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+      <div class="rc-msg"><b>${tw?"7 rounds done":"Sa'i complete"}</b><p>Taqabbal Allahu minna wa minkum</p></div>
+      <div class="rc-times">${T.slice(0,7).map((t,i)=>`<div><span>${word} ${i+1}</span><span>${t?hm(t):""}</span></div>`).join("")}</div>
+      <div class="rc-next">${tw?`<a href="#dua-maqam" data-rc-close>1 · Two rak'ahs at Maqam Ibrahim</a><a href="#dua-zamzam" data-rc-close>2 · Drink Zamzam</a><button type="button" class="go" data-rc-go="sai">3 · Start the Sa'i counter</button>`
+        :`<a href="#step-9" data-rc-close>Cut or shave your hair to finish your Umrah</a>`}</div>`;
+    bot.innerHTML=`<button type="button" class="rc-ghost" data-rc-undo>Undo ${word.toLowerCase()} 7</button><button type="button" class="rc-ghost" data-rc-reset>Start a new ${tw?"Tawaf":"Sa'i"}</button>`;
+    return;
+  }
+  const last=T[n-1];
+  if(view_==="resume"){
+    body.innerHTML=`<div class="rc-msg"><span class="k">Welcome back</span><b>You are on ${word.toLowerCase()} ${n+1} of 7</b><p>${n} counted · last one ${agoTxt(last)}</p></div>${dots}
+      ${tw?`<p class="rc-note">Stopped to make wudu? Before 4 rounds, start the Tawaf again. After 4, carry on where you stopped.</p>`:`<p class="rc-note">Walk from ${saiDir(n)[0]} to ${saiDir(n)[1]} next.</p>`}`;
+    bot.innerHTML=`<button type="button" class="rc-big" data-rc-resume>Carry on with ${word.toLowerCase()} ${n+1}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="rc-ghost" data-rc-undo>Undo ${word.toLowerCase()} ${n}</button><button type="button" class="rc-ghost" data-rc-reset>Start again</button></div>`;
+    return;
+  }
+  const [from,to]=saiDir(n);
+  body.innerHTML=`<div class="rc-ring">${ringSVG(n,n)}<div class="rc-num"><small>${word}</small><b>${n+1}</b><span>of 7</span></div></div>
+    ${tw?"":`<div class="rc-dir">${from} to ${to}</div>`}${dots}
+    <div class="rc-hint"><span>${tw?"From Rukn al-Yamani to the Black Stone: say Rabbana atina":(n===0?"On Safa: face the Kaaba, say the ayah and dhikr":"On "+from+": face the Kaaba and say the dhikr")}</span><button type="button" aria-label="Play" data-rc-dua="${tw?"rabbana":(n===0?"safaVerse":"safaDhikr")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>`;
+  const conf=RC.armed===1;
+  bot.innerHTML=`<button type="button" class="rc-add${conf?" confirm":""}" data-rc-add><small>${conf?"That was quick. Tap again to count it.":(tw?"Tap when you reach the Black Stone":"Tap when you reach "+to)}</small><b>${word} ${n+1} done</b><small>${conf?"Or wait and it cancels":"A buzz and a tone confirm it"}</small></button>
+    <div class="rc-row"><button type="button" data-rc-undo ${n?"":"hidden"}>Undo ${word.toLowerCase()} ${n}</button><span>${last?"Last tap "+agoTxt(last):(tw?"Start at the Black Stone":"Start on Safa")}</span></div>`;
+}
+function rcSave(){ls.set("counter",C);drawCounter()}
+function rcAdd(){const m=RC.mode,T=rcTimes(m),last=T[C[m]-1];
+  if(C[m]>=7) return;
+  if(last&&Date.now()-last<60000&&RC.armed!==1){RC.armed=1;clearTimeout(RC.armT);RC.armT=setTimeout(()=>{RC.armed=0;rcRender()},5000);rcRender();return}
+  RC.armed=0;clearTimeout(RC.armT);C[m]++;T[C[m]-1]=Date.now();T.length=C[m];rcFeedback();rcSave();rcRender()}
+async function rcWake(on){try{if(on&&!RC.wake&&navigator.wakeLock){RC.wake=await navigator.wakeLock.request("screen");RC.wake.addEventListener("release",()=>{RC.wake=null})}if(!on&&RC.wake){await RC.wake.release();RC.wake=null}}catch(e){}}
+function openRC(mode){RC.mode=mode==="sai"||mode==="tawaf"?mode:(C.mode||"tawaf");C.mode=RC.mode;RC.armed=0;RC.el.hidden=false;document.body.style.overflow="hidden";rcWake(true);
+  const n=C[RC.mode],last=rcTimes(RC.mode)[n-1];rcRender(n>0&&n<7&&last&&Date.now()-last>180000?"resume":"")}
+function closeRC(){stop();RC.el.hidden=true;document.body.style.overflow="";rcWake(false)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!RC.el.hidden){rcWake(true);const n=C[RC.mode],last=rcTimes(RC.mode)[n-1];if(n>0&&n<7&&last&&Date.now()-last>180000)rcRender("resume")}});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-rc]"); if(o){e.preventDefault();openRC(o.dataset.rc);return}
+  if(RC.el.hidden||!RC.el.contains(e.target)) return;
+  const m=RC.mode;
+  if(e.target.closest("[data-rc-add]")) rcAdd();
+  else if(e.target.closest("[data-rc-undo]")){if(C[m]>0){C[m]--;rcTimes(m).length=C[m];rcSave()}RC.armed=0;rcRender()}
+  else if(e.target.closest("[data-rc-reset]")){const b=e.target.closest("[data-rc-reset]");if(b.dataset.armed){C[m]=0;rcTimes(m).length=0;rcSave();rcRender()}else{b.dataset.armed="1";b.textContent="Tap again to start over";setTimeout(()=>{if(b.isConnected)rcRender()},3000)}}
+  else if(e.target.closest("[data-rc-resume]")) rcRender();
+  else if(e.target.closest("[data-rc-go]")){openRC(e.target.closest("[data-rc-go]").dataset.rcGo)}
+  else if(e.target.closest("[data-rc-dua]")){const id=e.target.closest("[data-rc-dua]").dataset.rcDua;if(session&&session.id===id)stop();else play(id)}
+  else if(e.target.closest("#rcMode button")){openRC(e.target.closest("#rcMode button").dataset.v)}
+  else if(e.target.closest("#rcClose")) closeRC();
+  else if(e.target.closest("[data-rc-close]")) closeRC();
+});
+function updLaunch(){const t=C.tawaf,s2=C.sai;const a=document.getElementById("clTawaf"),b=document.getElementById("clSai");if(!a)return;
+  a.textContent=t>=7?"Tawaf complete":t?`On round ${t+1} of 7`:"Not started";b.textContent=s2>=7?"Sa'i complete":s2?`On lap ${s2+1} of 7`:"Not started"}
+updLaunch();
+
+FEAT=true; updPrayer(); updLearned();
+/* ---------------- Urdu menus: buttons, tabs, headings and labels; dua text and guide prose stay as they are ---------------- */
+const UR={"Home": "ہوم", "Guide": "رہنمائی", "Duas": "دعائیں", "Tawaf & Sa'i": "طواف و سعی", "Prepare": "تیاری", "Umrah · Makkah": "عمرہ · مکہ", "Madinah": "مدینہ", "Makkah": "مکہ", "Steps": "مراحل", "Kaaba map": "کعبہ کا نقشہ", "More duas": "مزید دعائیں", "Makkah places": "مکہ کے مقامات", "Ihram & checklist": "احرام اور فہرست", "Umrah & Ziyarat": "عمرہ و زیارات", "Two guides: the Umrah in Makkah, and your visit to Madinah. Every dua in Arabic, Roman Urdu, Urdu and English. Press play to listen, and set it to repeat until the words stay with you.": "دو رہنما: مکہ میں عمرہ، اور مدینہ کی زیارت۔ ہر دعا عربی، رومن اردو، اردو اور انگریزی میں۔ سننے کے لیے پلے دبائیں، اور الفاظ یاد ہونے تک دہرانے پر لگا دیں۔", "May Allah accept your Umrah, forgive your sins and answer your duas. Ameen.": "اللہ آپ کا عمرہ قبول فرمائے، آپ کے گناہ معاف فرمائے اور آپ کی دعائیں قبول فرمائے۔ آمین۔", "Continue": "جاری رکھیں", "Start with the first step": "پہلے مرحلے سے شروع کریں", "Last dua you listened to": "آخری سنی ہوئی دعا", "Practise duas": "دعاؤں کی مشق", "Big text, repeat": "بڑا متن، دہرائیں", "Guided Tawaf": "طواف رہنما", "Counts your rounds": "آپ کے چکر گنتا ہے", "Guided Sa'i": "سعی رہنما", "Safa to Marwah": "صفا سے مروہ", "Marwah to Safa": "مروہ سے صفا", "Corners and places": "کونے اور مقامات", "Round counter": "چکر شمار", "Tawaf and Sa'i": "طواف اور سعی", "If we get separated": "اگر ہم بچھڑ جائیں", "Card to show a guard": "گارڈ کو دکھانے کا کارڈ", "Fajr": "فجر", "Sunrise": "طلوعِ آفتاب", "Dhuhr": "ظہر", "Asr": "عصر", "Maghrib": "مغرب", "Isha": "عشاء", "Asr: standard": "عصر: جمہور", "Asr: Hanafi": "عصر: حنفی", "Qibla": "قبلہ", "Saudi time": "سعودی وقت", "In the Haram, face the Kaaba. Elsewhere in Makkah, tap Use my location for the exact direction from where you are.": "حرم میں کعبہ کی طرف رخ کریں۔ مکہ میں کسی اور جگہ ہوں تو درست سمت کے لیے \"میری لوکیشن استعمال کریں\" دبائیں۔", "Inside the Haram, face the Kaaba.": "حرم کے اندر کعبہ کی طرف رخ کریں۔", "Use my location": "میری لوکیشن استعمال کریں", "Turn on compass": "کمپاس آن کریں", "Compass on: hold the phone flat": "کمپاس آن ہے: فون سیدھا لٹا کر رکھیں", "This phone can't share its location here.": "یہ فون یہاں لوکیشن نہیں دے سکتا۔", "Location is off. In the Haram, face the Kaaba. Elsewhere, ask at the hotel or look for the Qibla sticker in your room.": "لوکیشن بند ہے۔ حرم میں کعبہ کی طرف رخ کریں۔ کہیں اور ہوں تو ہوٹل سے پوچھیں یا کمرے میں قبلہ کا نشان دیکھیں۔", "Location is off, so this uses the centre of Madinah. Ask at the hotel or look for the Qibla sticker in your room for the exact direction.": "لوکیشن بند ہے، اس لیے مدینہ کے مرکز سے سمت دکھائی گئی ہے۔ درست سمت کے لیے ہوٹل سے پوچھیں یا کمرے میں قبلہ کا نشان دیکھیں۔", "Worked out on this phone, so times can differ by a minute or two. Follow the Haram's adhan.": "یہ اوقات اسی فون پر نکالے گئے ہیں، اس لیے ایک دو منٹ کا فرق ہو سکتا ہے۔ حرم کی اذان کی پیروی کریں۔", "Duas you have learned": "آپ کی یاد کی ہوئی دعائیں", "Practise it": "مشق کریں", "Every dua in this guide is learned. Masha'Allah!": "اس رہنما کی ہر دعا یاد ہو گئی۔ ماشاء اللہ!", "Your trip and listener": "آپ کا سفر اور سننے والا", "Depart": "روانگی", "Return": "واپسی", "Return flight": "واپسی کی پرواز", "Who repeats after the reciter": "قاری کے بعد کون دہراتا ہے", "App language": "ایپ کی زبان", "Departs tomorrow": "کل روانگی", "Umrah Mubarak": "عمرہ مبارک", "Departs in": "روانگی میں", "Day": "دن", "Step by step": "قدم بہ قدم", "The Umrah, in order": "عمرہ، ترتیب سے", "Listening settings": "سننے کی ترتیبات", "Speed": "رفتار", "Slow": "آہستہ", "Normal": "عام", "Repeat": "دہرائیں", "Non-stop": "مسلسل", "Pause for the listener to repeat": "سننے والے کے دہرانے کا وقفہ", "Off": "بند", "3 sec": "3 سیکنڈ", "Listener's turn": "سننے والے کی باری", "Her turn": "ان کی باری", "No pause": "کوئی وقفہ نہیں", "Read": "پڑھیں", "Line by line": "سطر بہ سطر", "Whole dua": "پوری دعا", "Roman Urdu": "رومن اردو", "Urdu": "اردو", "English": "انگریزی", "Use recorded voice when added": "ریکارڈ شدہ آواز ہو تو استعمال کریں", "Fold duas to one line": "دعاؤں کو ایک سطر میں سمیٹیں", "Before leaving home": "گھر سے روانگی سے پہلے", "At the Miqat: entering Ihram": "میقات پر: احرام باندھنا", "Entering Makkah and Masjid al-Haram": "مکہ اور مسجد الحرام میں داخلہ", "First sight of the Kaaba": "کعبہ پر پہلی نظر", "Tawaf: seven rounds": "طواف: سات چکر", "Two rak'ahs at Maqam Ibrahim": "مقامِ ابراہیم پر دو رکعت", "Drink Zamzam": "آبِ زمزم پئیں", "Sa'i between Safa and Marwah": "صفا اور مروہ کے درمیان سعی", "Halq or Taqsir: finishing Umrah": "حلق یا تقصیر: عمرہ مکمل کرنا", "Arriving in Madinah": "مدینہ آمد", "Entering Masjid an-Nabawi": "مسجدِ نبوی میں داخلہ", "Pray in the Rawdah": "ریاض الجنہ میں نماز", "Jannat al-Baqi": "جنت البقیع", "Masjid Quba": "مسجدِ قبا", "Mount Uhud and the martyrs": "جبلِ احد اور شہداء", "More places to visit": "مزید زیارت کے مقامات", "Your home in Pakistan": "پاکستان میں آپ کا گھر", "Open Guided Tawaf ›": "طواف رہنما کھولیں ›", "Open Guided Sa'i ›": "سعی رہنما کھولیں ›", "Open More duas": "مزید دعائیں کھولیں", "In the Haram": "حرم میں", "Tawaf and Sa'i, step by step": "طواف اور سعی، قدم بہ قدم", "7 rounds · map · the dua for each corner": "7 چکر · نقشہ · ہر کونے کی دعا", "7 trips · map · duas for Safa, Marwah and walking": "7 پھیرے · نقشہ · صفا، مروہ اور چلتے ہوئے کی دعائیں", "Count Tawaf rounds": "طواف کے چکر گنیں", "One big button, a buzz each round": "ایک بڑا بٹن، ہر چکر پر ہلکی تھرتھراہٹ", "Not started": "شروع نہیں ہوا", "Count Sa'i laps": "سعی کے پھیرے گنیں", "Shows which way you are walking": "بتاتا ہے کہ آپ کس طرف جا رہے ہیں", "Tawaf complete": "طواف مکمل", "Sa'i complete": "سعی مکمل", "Map of the Kaaba and the Haram": "کعبہ اور حرم کا نقشہ", "Hajar al-Aswad (Black Stone)": "حجرِ اسود", "Start and end line": "آغاز و اختتام کی لکیر", "Door of the Kaaba": "کعبہ کا دروازہ", "Multazam": "ملتزم", "Maqam Ibrahim": "مقامِ ابراہیم", "Rukn al-Iraqi": "رکنِ عراقی", "Hijr Ismail (Hateem)": "حجرِ اسماعیل (حطیم)", "Mizab al-Rahmah": "میزابِ رحمت", "Rukn al-Shami": "رکنِ شامی", "Rukn al-Yamani": "رکنِ یمانی", "Rukn al-Yamani to the Black Stone": "رکنِ یمانی سے حجرِ اسود تک", "Zamzam": "زمزم", "Safa": "صفا", "Marwah": "مروہ", "Green lights": "سبز روشنیاں", "Open the dua": "دعا کھولیں", "Kaaba": "کعبہ", "Keep these with you": "یہ ساتھ رکھیں", "Duas for Tawaf, Sa'i and every day": "طواف، سعی اور روزمرہ کی دعائیں", "Before tomorrow": "سفر سے پہلے", "Ihram rules and checklist": "احرام کے احکام اور فہرست", "While in Ihram, avoid": "احرام میں ان سے بچیں", "Allowed in Ihram": "احرام میں جائز", "The five Miqats": "پانچ میقات", "Flying from Pakistan": "پاکستان سے پرواز", "Preparation and packing": "تیاری اور سامان", "Keep these on your phone": "یہ ایپس فون میں رکھیں", "Ziyarat": "زیارات", "Holy places in Makkah": "مکہ کے مقدس مقامات", "Your visit to Madinah": "آپ کی مدینہ کی زیارت", "Places and etiquette in Madinah": "مدینہ کے مقامات اور آداب", "Virtues of Makkah": "مکہ کے فضائل", "Etiquette in Makkah": "مکہ کے آداب", "Etiquette in Madinah": "مدینہ کے آداب", "Don't miss": "ضرور کریں", "Hajar al-Aswad": "حجرِ اسود", "Hijr Ismail": "حجرِ اسماعیل", "Safa and Marwah": "صفا و مروہ", "Jabal al-Nour (Cave Hira)": "جبل النور (غارِ حرا)", "Jabal Thawr": "جبلِ ثور", "Mina, Arafat, Muzdalifah": "منیٰ، عرفات، مزدلفہ", "Masjid Aisha (Tan'im)": "مسجدِ عائشہ (تنعیم)", "Masjid an-Nabawi": "مسجدِ نبوی", "Rawdah": "ریاض الجنہ", "Mount Uhud": "جبلِ احد", "Masjid al-Qiblatayn": "مسجدِ قبلتین", "Before you travel": "سفر سے پہلے", "Documents and money": "کاغذات اور رقم", "Toiletries (unscented)": "صفائی کا سامان (بغیر خوشبو)", "Medicines": "دوائیں", "Other useful items": "دیگر کارآمد چیزیں", "Clothes and Ihram": "کپڑے اور احرام", "Passport valid for 6 months or more": "پاسپورٹ کی میعاد کم از کم 6 ماہ", "Medicines packed with the prescription": "دوائیں نسخے کے ساتھ رکھیں", "Saudi riyals and a bank card": "سعودی ریال اور بینک کارڈ", "Passport, visa and ticket copies": "پاسپورٹ، ویزا اور ٹکٹ کی کاپیاں", "Vaccination card": "ویکسین کارڈ", "Money": "رقم", "Important phone numbers": "اہم فون نمبر", "Small Quran and dua book": "چھوٹا قرآن اور دعا کی کتاب", "Mobile phone and charger": "موبائل فون اور چارجر", "Light prayer mat": "ہلکی جائے نماز", "Miswak, toothbrush and toothpaste": "مسواک، ٹوتھ برش اور ٹوتھ پیسٹ", "Unscented soap and shampoo": "بغیر خوشبو صابن اور شیمپو", "Brush and comb": "برش اور کنگھی", "Tissues and unscented wet wipes": "ٹشو اور بغیر خوشبو گیلے ٹشو", "Deodorant (unscented while in Ihram)": "ڈیوڈرنٹ (احرام میں بغیر خوشبو)", "Vaseline or lotion": "ویزلین یا لوشن", "Hand sanitizer": "ہینڈ سینیٹائزر", "Safety pins for the Ihram": "احرام کے لیے سیفٹی پن", "Toilet roll": "ٹوائلٹ رول", "Regular medication": "روزمرہ کی دوائیں", "Tablets for nausea and dizziness": "متلی اور چکر کی گولیاں", "Pain relief": "درد کی دوا", "Throat lozenges and anti-allergy": "گلے کی گولیاں اور الرجی کی دوا", "Cold and flu relief": "نزلہ زکام کی دوا", "Antibiotic (prescribed)": "اینٹی بائیوٹک (نسخے والی)", "Band-aids": "بینڈ ایڈ", "Antibacterial cream": "اینٹی بیکٹیریل کریم", "Anti-diarrhoea medicine": "دست کی دوا", "Talcum powder": "ٹیلکم پاؤڈر", "Universal adaptor": "یونیورسل اڈاپٹر", "Alarm or phone alarm": "الارم یا فون الارم", "Earplugs and eye mask": "کان کے پلگ اور آنکھوں کا ماسک", "Small mirror": "چھوٹا آئینہ", "Snacks and biscuits": "ہلکا ناشتہ اور بسکٹ", "Zip-lock bags": "زپ لاک تھیلیاں", "Sleeping mat (chatai)": "سونے کی چٹائی", "Comfortable sandals and a bag for shoes": "آرام دہ چپل اور جوتوں کا تھیلا", "Rope bag for sandals and a water bottle": "چپل اور پانی کی بوتل کے لیے ڈوری والا تھیلا", "Tasbeeh (counting beads)": "تسبیح", "Sunglasses, sun hat and sunscreen": "دھوپ کا چشمہ، ٹوپی اور سن اسکرین", "Unlocked mobile phone": "ان لاک موبائل فون", "Breakfast items": "ناشتے کا سامان", "Ihram (2 sets)": "احرام (2 جوڑے)", "Ihram belt": "احرام کی بیلٹ", "Small towel": "چھوٹا تولیہ", "Normal shoes and socks": "عام جوتے اور موزے", "Light cotton clothes": "ہلکے سوتی کپڑے", "Cutting or pulling out hair or nails": "بال یا ناخن کاٹنا یا اکھاڑنا", "Arguing, quarrelling and every sin": "بحث، جھگڑا اور ہر گناہ", "Hunting or harming animals": "شکار یا جانوروں کو نقصان پہنچانا", "Bathing gently, without rubbing off dirt": "میل اتارے بغیر نرمی سے نہانا", "Umbrella, miswak, unscented kohl": "چھتری، مسواک، بغیر خوشبو سرمہ", "Changing into fresh Ihram sheets": "صاف احرام کی چادریں بدلنا", "Killing a dangerous animal": "خطرناک جانور کو مارنا", "Never push or hurt anyone in the crowds": "ہجوم میں کسی کو دھکا یا تکلیف نہ دیں", "Speak softly in Masjid an-Nabawi": "مسجدِ نبوی میں آہستہ بات کریں", "Press play to listen": "سننے کے لیے پلے دبائیں", "Listening…": "سن رہے ہیں…", "Stopped. Press play to listen again.": "رک گیا۔ دوبارہ سننے کے لیے پلے دبائیں۔", "Tap to listen": "سننے کے لیے دبائیں", "Duas to show": "دکھانے والی دعائیں", "Book duas": "کتابی دعائیں", "Sunnah only": "صرف سنت", "Start again": "دوبارہ شروع کریں", "Tap again to start again": "دوبارہ شروع کرنے کے لیے پھر دبائیں", "Tap again to reset": "دوبارہ شروع کرنے کے لیے پھر دبائیں", "Tap again to start over": "دوبارہ شروع کرنے کے لیے پھر دبائیں", "Rounds": "چکر", "Trips": "پھیرے", "Black Stone": "حجرِ اسود", "Iraqi": "عراقی", "Hijr": "حجر", "Shami": "شامی", "Yamani": "یمانی", "Maqam": "مقام", "Start at the Black Stone": "حجرِ اسود سے شروع کریں", "No recording: read it aloud": "ریکارڈنگ نہیں: بلند آواز سے پڑھیں", "Kaaba door": "کعبہ کا دروازہ", "Past the door and the Multazam": "دروازے اور ملتزم کے پاس سے", "Before you start": "شروع کرنے سے پہلے", "Before the first trip": "پہلے پھیرے سے پہلے", "Approaching Safa": "صفا کے قریب", "On Safa, facing the Kaaba": "صفا پر، کعبہ کی طرف رخ", "Walking to Marwah": "مروہ کی طرف چلتے ہوئے", "Walking to Safa": "صفا کی طرف چلتے ہوئے", "Between the green lights": "سبز روشنیوں کے درمیان", "Undo last": "آخری واپس لیں", "All 7 rounds done": "ساتوں چکر مکمل", "All 7 trips done": "ساتوں پھیرے مکمل", "I reached the Black Stone": "میں حجرِ اسود پر پہنچ گیا", "Play Rabbana atina": "ربنا آتنا سنیں", "Play Safa dhikr": "صفا کا ذکر سنیں", "Show card": "کارڈ دکھائیں", "Edit details": "تفصیل بدلیں", "Name": "نام", "Hotel name and street": "ہوٹل کا نام اور گلی", "Phone number": "فون نمبر", "Second phone (group leader or family)": "دوسرا فون (گروپ لیڈر یا گھر والے)", "Meeting point": "ملنے کی جگہ", "for example Gate 79, King Fahd Gate": "مثلاً گیٹ 79، شاہ فہد گیٹ", "Saved on this phone only. Nothing is sent anywhere.": "صرف اسی فون پر محفوظ۔ کہیں نہیں بھیجا جاتا۔", "Save card": "کارڈ محفوظ کریں", "Add a name, hotel and phone number first.": "پہلے نام، ہوٹل اور فون نمبر لکھیں۔", "Tawaf counter": "طواف شمار", "Sa'i counter": "سعی شمار", "Saved on this phone": "اس فون پر محفوظ", "screen stays on": "اسکرین آن رہتی ہے", "Tawaf": "طواف", "Sa'i": "سعی", "Round": "چکر", "Lap": "پھیرا", "of 7": "/ 7", "now": "ابھی", "From Rukn al-Yamani to the Black Stone: say Rabbana atina": "رکنِ یمانی سے حجرِ اسود تک: ربنا آتنا پڑھیں", "Tap when you reach the Black Stone": "حجرِ اسود پر پہنچ کر دبائیں", "A buzz and a tone confirm it": "تھرتھراہٹ اور آواز سے تصدیق ہو گی", "That was quick. Tap again to count it.": "یہ بہت جلدی تھا۔ گننے کے لیے دوبارہ دبائیں۔", "Or wait and it cancels": "یا رکیں، یہ منسوخ ہو جائے گا", "Welcome back": "خوش آمدید", "Stopped to make wudu? Before 4 rounds, start the Tawaf again. After 4, carry on where you stopped.": "وضو کے لیے رکے تھے؟ 4 چکروں سے پہلے طواف دوبارہ شروع کریں۔ 4 کے بعد وہیں سے جاری رکھیں۔", "7 rounds done": "7 چکر مکمل", "Start the Sa'i counter": "سعی شمار شروع کریں", "Cut or shave your hair to finish your Umrah": "عمرہ مکمل کرنے کے لیے بال کٹوائیں یا منڈوائیں", "Start a new Tawaf": "نیا طواف شروع کریں", "Start a new Sa'i": "نئی سعی شروع کریں", "On Safa: face the Kaaba, say the ayah and dhikr": "صفا پر: کعبہ کی طرف رخ کریں، آیت اور ذکر پڑھیں", "Start on Safa": "صفا سے شروع کریں", "Start at the Black Stone ": "حجرِ اسود سے شروع کریں", "Play": "سنیں", "Stop": "روکیں", "Learned": "یاد ہو گئی", "Learned ✓": "یاد ہو گئی ✓", "Big screen": "بڑی اسکرین", "Voice": "آواز", "Sunnah": "سنت", "Common dua": "عام دعا", "Quran": "قرآن", "Personal dua": "ذاتی دعا", "Short words, no recording. Read it aloud.": "مختصر الفاظ، ریکارڈنگ نہیں۔ بلند آواز سے پڑھیں۔", "Now you say it": "اب آپ پڑھیں", "Recorded voice": "ریکارڈ شدہ آواز", "Record now": "ابھی ریکارڈ کریں", "Add audio file": "آڈیو فائل شامل کریں", "Anytime": "کسی بھی وقت", "Make a sincere intention and repent for past sins": "خالص نیت کریں اور پچھلے گناہوں سے توبہ کریں", "Make sure the money for the trip is halal": "یقینی بنائیں کہ سفر کی رقم حلال ہے", "Ask parents, relatives and friends to forgive you": "والدین، رشتہ داروں اور دوستوں سے معافی مانگیں", "Arrange debts; write a will with two witnesses": "قرض کا انتظام کریں؛ دو گواہوں کے ساتھ وصیت لکھیں", "Plan to make up missed prayers, fasts and zakat": "قضا نمازوں، روزوں اور زکوٰۃ کی ادائیگی کا ارادہ کریں", "Vaccinations: meningitis, polio and flu (as required)": "ویکسین: گردن توڑ بخار، پولیو اور فلو (جو ضروری ہوں)", "Photocopies of passport, visa and tickets": "پاسپورٹ، ویزا اور ٹکٹ کی فوٹو کاپیاں", "Learn the Talbiyah, Rabbana atina, Safa dhikr and masjid duas": "تلبیہ، ربنا آتنا، صفا کا ذکر اور مسجد کی دعائیں یاد کریں", "Walk daily and get used to sleeping and waking early": "روزانہ پیدل چلیں اور جلدی سونے جاگنے کی عادت ڈالیں", "Nail cutter and scissors (use before Ihram)": "نیل کٹر اور قینچی (احرام سے پہلے استعمال کریں)", "Not to scale": "پیمانے کے مطابق نہیں", "Zamzam coolers throughout the Haram": "حرم بھر میں زمزم کے کولر", "Barber shops outside Marwah gate": "مروہ گیٹ کے باہر حجام کی دکانیں", "Beside Masjid an-Nabawi": "مسجدِ نبوی کے ساتھ", "About 5 km south of Masjid an-Nabawi": "مسجدِ نبوی سے تقریباً 5 کلومیٹر جنوب", "About 5 km north of Masjid an-Nabawi": "مسجدِ نبوی سے تقریباً 5 کلومیٹر شمال", "At the blessed grave": "روضۂ مبارک پر", "N": "ش", "Count only": "صرف گنتی", "takbir": "تکبیر", "Walking": "چلتے ہوئے", "door": "دروازہ", "corners": "کونے", "Rabbana atina": "ربنا آتنا", "Back at the Black Stone": "دوبارہ حجرِ اسود پر", "Kaaba on your left": "کعبہ بائیں جانب", "DONE": "مکمل", "OF 7": "/ 7", "All 7 done": "ساتوں مکمل", "Three things before Sa'i.": "سعی سے پہلے تین کام۔", "8th takbir": "آٹھویں تکبیر", "2 rak'ahs": "2 رکعت", "drink": "پئیں", "Start Sa'i": "سعی شروع کریں", "Go to Safa": "صفا کی طرف جائیں", "On Safa": "صفا پر", "On Marwah": "مروہ پر", "face the Kaaba": "کعبہ کی طرف رخ", "any dua": "کوئی بھی دعا", "men jog": "مرد ہلکا دوڑیں", "You finished the 7th trip at Marwah.": "آپ نے ساتواں پھیرا مروہ پر مکمل کیا۔", "last dua": "آخری دعا", "Hair": "بال", "finish Umrah": "عمرہ مکمل کریں", "Finish": "مکمل کریں", "Completed": "مکمل", "tap to open again": "دوبارہ کھولنے کے لیے دبائیں", "Next dua": "اگلی دعا", "Previous dua": "پچھلی دعا", "7 rounds · one tap per round · the duas for each part": "7 چکر · ہر چکر پر ایک ٹیپ · ہر حصے کی دعائیں", "7 trips · one tap per trip · duas for Safa, Marwah and walking": "7 پھیرے · ہر پھیرے پر ایک ٹیپ · صفا، مروہ اور چلتے ہوئے کی دعائیں", "Face the Black Stone, raise your hands and say the takbir, then keep walking.": "حجرِ اسود کی طرف رخ کریں، ہاتھ اٹھا کر تکبیر کہیں، پھر چلتے رہیں۔", "Face the Kaaba, drink, and make dua for anything you need.": "کعبہ کی طرف رخ کر کے پئیں، اور جو چاہیں دعا مانگیں۔", "The Sunnah dua for this stretch, in every round.": "ہر چکر میں اس حصے کی سنت دعا۔", "No dua is required here. Make your own dua, or simply remember Allah.": "یہاں کوئی دعا لازم نہیں۔ اپنی دعا مانگیں، یا بس اللہ کو یاد کریں۔", "Open a guide when you start. Each round is one screen with its duas and recitations. Tap the big button once each time you finish a round: the count is saved even if the screen locks.": "شروع کرتے وقت رہنما کھولیں۔ ہر چکر ایک اسکرین ہے جس میں اس کی دعائیں اور تلاوت ہے۔ ہر چکر مکمل ہونے پر بڑا بٹن ایک بار دبائیں: اسکرین لاک ہو جائے تب بھی گنتی محفوظ رہتی ہے۔"};
+const LANG=S.lang==="ur"||(!S.lang&&/^ur\b/i.test(navigator.language||""))?"ur":"en";
+const u=x=>UR[x]||x;
+const agoUr=t=>t==="just now"?"ابھی ابھی":t.replace(/^1 minute ago$/,"1 منٹ پہلے").replace(/^(\d+) minutes ago$/,"$1 منٹ پہلے").replace(/^(\d+) h ago$/,"$1 گھنٹے پہلے");
+const UR_RX=[
+ [/^Step (\d+) of (\d+)$/,(m,a,b)=>`مرحلہ ${a} / ${b}`],
+ [/^(\d+) of (\d+)$/,(m,a,b)=>`${b} میں سے ${a}`],
+ [/^(\d+) of (\d+) ready$/,(m,a,b)=>`${b} میں سے ${a} تیار`],
+ [/^Prayer times · (.+)$/,(m,c)=>`نماز کے اوقات · ${u(c)}`],
+ [/^(Fajr|Dhuhr|Asr|Maghrib|Isha) at (.+)$/,(m,p,t)=>`${u(p)} · ${t}`],
+ [/^in (?:(\d+) h )?(\d+) min$/,(m,h,mi)=>(h?`${h} گھنٹے `:"")+`${mi} منٹ میں`],
+ [/^Next to learn: (.+)$/,(m,x)=>`اگلی دعا: ${x}`],
+ [/^(.+) · Saudi time$/,(m,x)=>`${x} · سعودی وقت`],
+ [/^(\d+) days$/,(m,n)=>`${n} دن`],
+ [/^of (\d+)$/,(m,n)=>`/ ${n}`],
+ [/^Pause for (.+) to repeat$/,(m,n)=>`${n} کے دہرانے کا وقفہ`],
+ [/^(.+)'s turn$/,(m,n)=>`${n} کی باری`],
+ [/^From (where you are|the centre of Madinah), the Qibla is (\d+)° from north(\. Turn on the compass to point the arrow\.|\.)( Inside the Haram, face the Kaaba\.)?$/,(m,w,d,c,h)=>`${w==="where you are"?"آپ کی جگہ سے":"مدینہ کے مرکز سے"} قبلہ شمال سے ${d}° پر ہے۔${c.length>1?" تیر کے لیے کمپاس آن کریں۔":""}${h?" حرم کے اندر کعبہ کی طرف رخ کریں۔":""}`],
+ [/^On (round|lap) (\d+) of 7$/,(m,k,n)=>`${k==="round"?"چکر":"پھیرا"} ${n} / 7 جاری`],
+ [/^(Round|Lap|Trip) (\d+) of 7$/,(m,k,n)=>`${u(k==="Trip"?"Trip":k)==="Trip"?"پھیرا":u(k)} ${n} / 7`],
+ [/^(Round|Lap|Trip) (\d+) done$/,(m,k,n)=>`${k==='Trip'?'پھیرا':u(k)} ${n} مکمل`],
+ [/^Reached (Safa|Marwah)$/,(m,p)=>`${u(p)} پہنچ گئے`],
+ [/^Continue: (round|trip) (\d+) of 7$/,(m,k,n)=>`جاری رکھیں: ${k==='round'?'چکر':'پھیرا'} ${n} / 7`],
+ [/^(Round|Lap) (\d+)$/,(m,k,n)=>`${u(k)} ${n}`],
+ [/^Undo (round|lap) (\d+)$/,(m,k,n)=>`${k==="round"?"چکر":"پھیرا"} ${n} واپس لیں`],
+ [/^Carry on with (round|lap) (\d+)$/,(m,k,n)=>`${k==="round"?"چکر":"پھیرا"} ${n} جاری رکھیں`],
+ [/^You are on (round|lap) (\d+) of 7$/,(m,k,n)=>`آپ ${k==="round"?"چکر":"پھیرا"} ${n} / 7 پر ہیں`],
+ [/^(\d+) counted · last one (.+)$/,(m,n,a)=>`${n} گنے گئے · آخری ${agoUr(a)}`],
+ [/^Last tap (.+)$/,(m,a)=>`آخری ٹیپ ${agoUr(a)}`],
+ [/^Walk from (\w+) to (\w+)( next)?\.$/,(m,a,b)=>`اب ${u(a)} سے ${u(b)} کی طرف چلیں۔`],
+ [/^On (Safa|Marwah): face the Kaaba and say the dhikr$/,(m,p)=>`${u(p)} پر: کعبہ کی طرف رخ کر کے ذکر پڑھیں`],
+ [/^Tap when you reach (Safa|Marwah)$/,(m,p)=>`${u(p)} پہنچ کر دبائیں`],
+ [/^I arrived at (Safa|Marwah)$/,(m,p)=>`میں ${u(p)} پہنچ گیا`],
+ [/^Next: (.+) ›$/,(m,x)=>`اگلا: ${u(x)} ›`],
+ [/^Reached (Safa|Marwah) · Trip (\d+) ›$/,(m,p,n)=>`${u(p)} پہنچ گئے · پھیرا ${n} ›`],
+ [/^(Safa|Marwah) → (Safa|Marwah)$/,(m,a,b)=>`${u(a)} ← ${u(b)}`],
+ [/^(\d+) · (.+)$/,(m,n,x)=>UR[x]?`${n} · ${UR[x]}`:null],
+ [/^Played (\d+)( of (\d+))?$/,(m,a,b,c)=>c?`${c} میں سے ${a} بار سنا`:`${a} بار سنا`],
+];
+function trText(k){
+  if(UR[k]) return UR[k];
+  const mk=k.match(/^(.+?) ([✓›])$/); if(mk){const r=trText(mk[1]); return r==null?null:r+"\u00a0"+mk[2]}
+  for(const [rx,f] of UR_RX){const m=k.match(rx); if(m){const r=f(...m); if(r) return r}}
+  if(k.includes(" · ")){const parts=k.split(" · "); const out=parts.map(x=>UR[x]||(/^[\d\s:×APM]+$/.test(x)?x:null)); if(out.some(x=>x===null)||out.every((x,i)=>x===parts[i])) return null; return out.join(" · ")}
+  return null}
+const UR_SKIP="script,style,[lang=ar],[lang=ur],.lost-head,#lostRows,#langBtn,#langSeg,.dua h4,.dua .ctx,.dua-lines,.ro,.en,.ur,.p-ar,.notranslate";
+function trNode(n){const p=n.parentElement; if(!p||p.closest(UR_SKIP)) return;
+  const raw=n.data, k=raw.replace(/\s+/g," ").trim(); if(!k||/[\u0600-\u06FF]/.test(k)) return;
+  const r=trText(k); if(r==null) return; const lead=raw.match(/^\s*/)[0], trail=raw.match(/\s*$/)[0];
+  n.data=lead+r+trail; p.classList.add("t-ur"); if(!p.hasAttribute("dir")) p.setAttribute("dir","auto")}
+function trTree(root){if(root.nodeType===3){trNode(root);return} if(root.nodeType!==1||root.closest&&root.closest(UR_SKIP)) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const list=[]; let n; while(n=w.nextNode()) list.push(n); list.forEach(trNode);
+  root.querySelectorAll&&root.querySelectorAll("input[placeholder]").forEach(i=>{if(i.placeholder==="For example Ammi") i.placeholder="مثلاً امی"})}
+function setLang(l){S.lang=l;saveS();location.reload()}
+(function(){const b=document.getElementById("langBtn"); b.textContent=LANG==="ur"?"English":"اردو"; b.setAttribute("lang",LANG==="ur"?"en":"ur");
+  b.onclick=()=>setLang(LANG==="ur"?"en":"ur");
+  document.querySelectorAll("#langSeg button").forEach(x=>{x.setAttribute("aria-pressed",String(x.dataset.lang===LANG));x.onclick=()=>{if(x.dataset.lang!==LANG)setLang(x.dataset.lang)}});
+  if(LANG!=="ur") return;
+  document.documentElement.classList.add("lang-ur"); trTree(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData") trNode(m.target); else m.addedNodes.forEach(trTree)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 
 /* ---------------- boot recordings ---------------- */
 openDB().then(db=>{idb=db;return idbAll()}).then(()=>{Object.keys(REC).forEach(id=>cardsFor(id).forEach(c=>c.classList.add("has-rec")))});
