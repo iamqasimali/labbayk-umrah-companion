@@ -688,16 +688,6 @@ body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
   </section>
 
 
-  <section data-view="umrah" data-tab="prepare" id="places">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Ziyarat</p>
-        <h2>Holy places in Makkah</h2>
-        <p>Places inside the Haram you will see during Umrah, and places to visit in and around Makkah. Madinah has its own guide: tap Madinah at the top.</p>
-      </div>
-      <div id="placeList"></div>
-    </div>
-  </section>
 
   <section data-view="any" data-tab="prepare" id="prepare">
     <div class="wrap">
@@ -751,6 +741,16 @@ body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
         <p style="color:var(--muted)"><a href="https://umrah.nusuk.sa/Journey" target="_blank" rel="noopener">Nusuk: official Umrah steps and permits</a> · <a href="https://my.gov.sa/en/services/2674798" target="_blank" rel="noopener">Digital Mutawwif: 170+ duas with audio</a></p>
         <p style="color:var(--muted)">Wheelchairs and electric carts are available inside the Haram for Tawaf and Sa'i, which help on busy days.</p>
       </div>
+    </div>
+  </section>
+  <section data-view="umrah" data-tab="prepare" id="places">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ziyarat</p>
+        <h2>Holy places in Makkah</h2>
+        <p>Places inside the Haram you will see during Umrah, and places to visit in and around Makkah. Madinah has its own guide: tap Madinah at the top.</p>
+      </div>
+      <div id="placeList"></div>
     </div>
   </section>
   <section data-view="madinah" data-tab="guide" id="madinah" hidden>
@@ -2080,6 +2080,7 @@ function route(scroll){
   const v = (h==="umrah"||h==="madinah") ? h : (viewOf(h) || (h?view:ls.get("view","umrah")));
   if(v!==view) stop();
   if(h!=="umrah" && h!=="madinah" && tabOf(h)) tab=tabOf(h);
+  if((h==="umrah"||h==="madinah") && (tab==="duas"||tab==="tawaf")) tab="guide";
   setView(v);
   const dua=h.startsWith("dua-")&&document.getElementById(h); if(dua) setOpen(dua,true);
   if(!scroll) return;
