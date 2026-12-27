@@ -392,11 +392,83 @@ footer a{color:#e2c06d}
   .ring .spin,.p-play.on,.recording-dot{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- app layout (redesign): one tab at a time, bottom tab bar, folded dua cards ---------- */
+[data-tab][hidden]{display:none!important}
+.nav-links{display:none}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:6px max(4px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;white-space:nowrap}
+.tabbar a span{display:grid;place-items:center;width:54px;height:30px;border-radius:999px;transition:background .2s,color .2s}
+.tabbar a[aria-current="page"]{color:var(--ink);font-weight:700}
+.tabbar a[aria-current="page"] span{background:var(--kiswa);color:#e2c06d}
+@media (min-width:860px){.tabbar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}}
+body .pwa-bar{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+@media (min-width:860px){body .pwa-bar{bottom:96px}}
+
+/* home */
+.home{padding-block:20px 32px}
+.home .wrap{display:grid;gap:14px}
+.continue{display:grid;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.continue .k{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.continue .k span{letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted);font-size:.85rem}
+.continue b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.25}
+.continue small{color:var(--muted);font-size:.88rem}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qa{display:grid;gap:10px;align-content:start;text-align:left;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:96px;font:inherit}
+.qa i{width:38px;height:38px;border-radius:12px;background:var(--kiswa);color:#e2c06d;display:grid;place-items:center}
+.qa b{font-size:1rem;display:block}
+.qa small{color:var(--muted);font-size:.82rem}
+.trip-set{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.trip-set summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.trip-set summary::-webkit-details-marker{display:none}
+.trip-set summary::after,.listen summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 12px;flex:none;transition:transform .2s}
+.trip-set[open] summary::after,.listen[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.trip-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 16px}
+.trip-fields label{display:grid;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.trip-fields label.full{grid-column:1/-1}
+.trip-fields input{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;text-transform:none;letter-spacing:0}
+
+/* listening settings fold into one line */
+details.listen{display:block}
+.listen summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:44px}
+.listen summary::-webkit-details-marker{display:none}
+.listen summary h3{flex:none}
+.listen-sum{flex:1;min-width:0;color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.listen[open] > .opts{margin-top:10px}
+.listen > .opts,.listen > .toggles,.listen > .notice{margin-top:14px}
+
+/* folded dua cards: one line until opened or played */
+.dua-toggle{all:unset;box-sizing:border-box;display:grid;gap:2px;flex:1;min-width:0;cursor:pointer;border-radius:8px}
+.dua-toggle:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
+.ar-peek{display:none;font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--gold);font-size:calc(var(--ar-size) * .72);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fold-duas .dua:not(.open) :is(.ar,.ro,.ur,.en,.note){display:none}
+body.fold-duas .dua:not(.open) .ar-peek{display:block}
+body.fold-duas .dua:not(.open){gap:8px;padding:14px 16px}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:8px 4px 0;display:none}
+body.fold-duas .chev{display:inline-block}
+body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
+
+/* softer, rounder surfaces */
+:root{--radius:18px}
+.dua,.panel,.listen,.counter,.place-card{border-radius:var(--radius)}
+@media (max-width:720px){
+  .hero .wrap{padding-block:22px 46px;gap:10px}
+  .hero .ring{display:none}
+  .hero h1{font-size:2.1rem}
+  .hero .lede{font-size:.95rem;margin-top:8px}
+  .trip{margin-top:14px}
+  section{padding-block:32px}
+  .sec-head{margin-bottom:20px}
+}
 </style>
 
 <div class="progress" aria-hidden="true"></div>
 
-<header class="hero">
+<header class="hero" data-tab="home" data-view="any">
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
@@ -405,17 +477,9 @@ footer a{color:#e2c06d}
       <h1>Labbayk Umrah Companion</h1>
       <p class="lede">Two guides: the Umrah in Makkah, and your visit to Madinah. Every dua in Arabic, Roman Urdu, Urdu and English. Press play to listen, and set it to repeat until the words stay with you.</p>
       <div class="trip">
-        <span class="chip"><strong>3 Nov</strong> Depart Pakistan</span>
-        <span class="chip"><strong>1 Dec</strong> Return flight</span>
+        <span class="chip"><strong id="depDate">3 Nov</strong> Depart</span>
+        <span class="chip"><strong id="retDate">1 Dec</strong> Return flight</span>
         <span class="chip" id="tripStatus">29 days</span>
-      </div>
-      <div class="hero-cta">
-        <button class="btn btn-gold" id="startPractice" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          Start practising duas
-        </button>
-        <a class="btn btn-ghost-dark" href="#umrah" data-go="umrah">Umrah guide</a>
-        <a class="btn btn-ghost-dark" href="#madinah" data-go="madinah">Madinah guide</a>
       </div>
     </div>
     <div class="ring" aria-hidden="true">
@@ -449,8 +513,32 @@ footer a{color:#e2c06d}
   </div>
 </nav>
 
+
 <main>
-  <section data-view="umrah" id="journey">
+  <section class="home" id="home" data-tab="home" data-view="any">
+    <div class="wrap">
+      <a class="continue" id="continueCard" href="#step-1">
+        <span class="k">Continue <span id="contStep">Step 1 of 9</span></span>
+        <b id="contTitle">Before leaving home</b>
+        <small id="contNote">Start with the first step</small>
+      </a>
+      <div class="quick">
+        <button class="qa" id="startPractice" type="button"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></i><span><b>Practise duas</b><small>Big text, repeat</small></span></button>
+        <button class="qa" type="button" data-guided="tawaf"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6"/></svg></i><span><b>Guided Tawaf</b><small>Counts your rounds</small></span></button>
+        <button class="qa" type="button" data-guided="sai"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="3"/><path d="M8 10h8M8 14h8"/></svg></i><span><b>Guided Sa'i</b><small>Safa to Marwah</small></span></button>
+        <a class="qa" href="#kaaba-map"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span><b>Kaaba map</b><small>Corners and places</small></span></a>
+      </div>
+      <details class="trip-set">
+        <summary>Your trip and listener</summary>
+        <div class="trip-fields">
+          <label>Depart<input type="date" id="tripStart"></label>
+          <label>Return<input type="date" id="tripEnd"></label>
+          <label class="full">Who repeats after the reciter<input type="text" id="listenerName" placeholder="For example Ammi" autocomplete="off" maxlength="24"></label>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section data-view="umrah" data-tab="guide" id="journey">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Step by step</p>
@@ -459,14 +547,14 @@ footer a{color:#e2c06d}
         <p class="callout">"One Umrah to the next is an expiation for the sins between them." (Bukhari, Muslim)</p>
       </div>
 
-      <div class="listen" aria-labelledby="listenH">
-        <h3 id="listenH">Listening settings</h3>
+      <details class="listen">
+        <summary><h3 id="listenH">Listening settings</h3><span class="listen-sum" id="listenSum"></span></summary>
         <div class="opts">
           <div class="opt"><span>Speed</span><div class="seg" data-setting="rate">
             <button type="button" data-v="0.55">Slow</button><button type="button" data-v="0.8">Normal</button></div></div>
           <div class="opt"><span>Repeat</span><div class="seg" data-setting="repeat">
             <button type="button" data-v="1">1×</button><button type="button" data-v="3">3×</button><button type="button" data-v="7">7×</button><button type="button" data-v="0">Non-stop</button></div></div>
-          <div class="opt"><span>Pause for her to repeat</span><div class="seg" data-setting="gap">
+          <div class="opt"><span id="pauseLbl">Pause for the listener to repeat</span><div class="seg" data-setting="gap">
             <button type="button" data-v="0">Off</button><button type="button" data-v="3">3 sec</button><button type="button" data-v="turn">Her turn</button></div></div>
           <div class="opt"><span>Read</span><div class="seg" data-setting="mode">
             <button type="button" data-v="line">Line by line</button><button type="button" data-v="whole">Whole dua</button></div></div>
@@ -476,15 +564,47 @@ footer a{color:#e2c06d}
           <label class="tog"><input type="checkbox" id="showUr" checked> Urdu</label>
           <label class="tog"><input type="checkbox" id="showEn" checked> English</label>
           <label class="tog"><input type="checkbox" id="useRec" checked> Use recorded voice when added</label>
+          <label class="tog"><input type="checkbox" id="foldDuas" checked> Fold duas to one line</label>
         </div>
-        <p class="notice" id="voiceNote"><strong>Tip for learning:</strong> choose <b>Slow</b>, <b>Line by line</b> and <b>Her turn</b>. The reciter says one line, then the app waits while your mother says it back, then moves to the next line.<br><span class="src">Recitations: Quranic duas by Sheikh Mishary Rashid Alafasy; Sunnah duas from the Hisn al-Muslim audio collection. Real voices, saved for offline use.</span></p>
-      </div>
+        <p class="notice" id="voiceNote"><strong>Tip for learning:</strong> choose <b>Slow</b>, <b>Line by line</b> and <b>Her turn</b>. The reciter says one line, then the app waits while the listener says it back, then moves to the next line.<br><span class="src">Recitations: Quranic duas by Sheikh Mishary Rashid Alafasy; Sunnah duas from the Hisn al-Muslim audio collection. Real voices, saved for offline use.</span></p>
+      </details>
 
       <div class="timeline" id="steps"></div>
     </div>
   </section>
 
-  <section data-view="umrah" id="kaaba-map">
+  <section data-view="any" data-tab="tawaf" id="counter">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">In the Haram</p>
+        <h2>Tawaf and Sa'i, step by step</h2>
+        <p>Open a guide when you start. It shows where you are on the map and the dua for that spot, with the recitation. Tap Next as you walk: your rounds are counted and saved even if the screen locks.</p>
+      </div>
+      <div class="g-options">
+        <button type="button" class="g-opt" data-guided="tawaf"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a54d" stroke-width="2" stroke-dasharray="4 4"/><rect x="14" y="14" width="20" height="20" fill="#060707" stroke="#c9a54d" stroke-width="1.5" transform="rotate(45 24 24)"/><circle cx="45" cy="24" r="3" fill="#f3d27e"/></svg><b>Guided Tawaf</b><small data-guided-status="tawaf">7 rounds · map · the dua for each corner</small></button>
+        <button type="button" class="g-opt" data-guided="sai"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="40" rx="5" fill="none" stroke="#c9a54d" stroke-width="2"/><rect x="17" y="20" width="14" height="3" fill="#5cb88f"/><rect x="17" y="26" width="14" height="3" fill="#5cb88f"/><path d="M15,44 q9,-9 18,0z M15,4 q9,9 18,0z" fill="#c9a54d"/><circle cx="24" cy="34" r="3.5" fill="#f3d27e"/></svg><b>Guided Sa'i</b><small data-guided-status="sai">7 trips · map · duas for Safa, Marwah and walking</small></button>
+      </div>
+      <p class="more-p" style="margin:0 0 10px">Prefer a simple counter? Use the one below.</p>
+      <div class="counter">
+        <svg id="kaabaRing" viewBox="0 0 260 260" role="img" aria-label="Round progress"></svg>
+        <div class="side">
+          <div class="seg wide" id="cMode">
+            <button type="button" data-v="tawaf" aria-pressed="true">Tawaf</button>
+            <button type="button" data-v="sai" aria-pressed="false">Sa'i</button>
+          </div>
+          <p class="cstatus" id="cStatus" aria-live="polite"></p>
+          <button class="big-btn" id="cAdd" type="button"></button>
+          <div class="crow">
+            <button class="ghost" id="cUndo" type="button">Undo last</button>
+            <button class="ghost" id="cReset" type="button">Start again</button>
+            <button class="ghost" id="cDua" type="button">Play Rabbana atina</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="any" data-tab="tawaf" id="kaaba-map">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">کعبہ کا نقشہ · Map</p>
@@ -540,7 +660,7 @@ footer a{color:#e2c06d}
     </div>
   </section>
 
-  <section data-view="umrah" id="more-duas" style="background:var(--surface-2)">
+  <section data-view="any" data-tab="duas" id="more-duas">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Keep these with you</p>
@@ -551,38 +671,8 @@ footer a{color:#e2c06d}
     </div>
   </section>
 
-  <section data-view="umrah" id="counter">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">In the Haram</p>
-        <h2>Tawaf and Sa'i, step by step</h2>
-        <p>Open a guide when you start. It shows where you are on the map and the dua for that spot, with the recitation. Tap Next as you walk: your rounds are counted and saved even if the screen locks.</p>
-      </div>
-      <div class="g-options">
-        <button type="button" class="g-opt" data-guided="tawaf"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#c9a54d" stroke-width="2" stroke-dasharray="4 4"/><rect x="14" y="14" width="20" height="20" fill="#060707" stroke="#c9a54d" stroke-width="1.5" transform="rotate(45 24 24)"/><circle cx="45" cy="24" r="3" fill="#f3d27e"/></svg><b>Guided Tawaf</b><small data-guided-status="tawaf">7 rounds · map · the dua for each corner</small></button>
-        <button type="button" class="g-opt" data-guided="sai"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="40" rx="5" fill="none" stroke="#c9a54d" stroke-width="2"/><rect x="17" y="20" width="14" height="3" fill="#5cb88f"/><rect x="17" y="26" width="14" height="3" fill="#5cb88f"/><path d="M15,44 q9,-9 18,0z M15,4 q9,9 18,0z" fill="#c9a54d"/><circle cx="24" cy="34" r="3.5" fill="#f3d27e"/></svg><b>Guided Sa'i</b><small data-guided-status="sai">7 trips · map · duas for Safa, Marwah and walking</small></button>
-      </div>
-      <p class="more-p" style="margin:0 0 10px">Prefer a simple counter? Use the one below.</p>
-      <div class="counter">
-        <svg id="kaabaRing" viewBox="0 0 260 260" role="img" aria-label="Round progress"></svg>
-        <div class="side">
-          <div class="seg wide" id="cMode">
-            <button type="button" data-v="tawaf" aria-pressed="true">Tawaf</button>
-            <button type="button" data-v="sai" aria-pressed="false">Sa'i</button>
-          </div>
-          <p class="cstatus" id="cStatus" aria-live="polite"></p>
-          <button class="big-btn" id="cAdd" type="button"></button>
-          <div class="crow">
-            <button class="ghost" id="cUndo" type="button">Undo last</button>
-            <button class="ghost" id="cReset" type="button">Start again</button>
-            <button class="ghost" id="cDua" type="button">Play Rabbana atina</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section data-view="umrah" id="places" style="background:var(--surface-2)">
+  <section data-view="umrah" data-tab="prepare" id="places">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ziyarat</p>
@@ -593,7 +683,7 @@ footer a{color:#e2c06d}
     </div>
   </section>
 
-  <section data-view="umrah" id="prepare">
+  <section data-view="any" data-tab="prepare" id="prepare">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Before tomorrow</p>
@@ -643,23 +733,23 @@ footer a{color:#e2c06d}
       <div class="panel" style="margin-top:16px">
         <h3>Keep these on your phone</h3>
         <p style="color:var(--muted)"><a href="https://umrah.nusuk.sa/Journey" target="_blank" rel="noopener">Nusuk: official Umrah steps and permits</a> · <a href="https://my.gov.sa/en/services/2674798" target="_blank" rel="noopener">Digital Mutawwif: 170+ duas with audio</a></p>
-        <p style="color:var(--muted)">Wheelchairs and electric carts are available inside the Haram for Tawaf and Sa'i, which can help your mother on busy days.</p>
+        <p style="color:var(--muted)">Wheelchairs and electric carts are available inside the Haram for Tawaf and Sa'i, which help on busy days.</p>
       </div>
     </div>
   </section>
-  <section data-view="madinah" id="madinah" hidden>
+  <section data-view="madinah" data-tab="guide" id="madinah" hidden>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ziyarat · المدينة المنورة</p>
         <h2>Your visit to Madinah</h2>
         <p>Madinah is not part of the Umrah and needs no Ihram. These steps follow a typical visit, with the duas for each place. Go at your own pace: there is no fixed order.</p>
       </div>
-      <div class="guide-note"><p>Everyday duas for forgiveness, parents, family and stress are in the Umrah guide under More duas.</p><a class="ghost" href="#more-duas">Open More duas</a></div>
+      <div class="guide-note"><p>Everyday duas for forgiveness, parents, family and stress are in the Duas tab.</p><a class="ghost" href="#more-duas">Open More duas</a></div>
       <div class="timeline" id="mSteps"></div>
     </div>
   </section>
 
-  <section data-view="madinah" id="madinah-places" style="background:var(--surface-2)" hidden>
+  <section data-view="madinah" data-tab="prepare" id="madinah-places" hidden>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ziyarat</p>
@@ -671,7 +761,15 @@ footer a{color:#e2c06d}
   </section>
 </main>
 
-<footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="#tab-home" data-tab-go="home" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a href="#tab-guide" data-tab-go="guide" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Guide</a>
+  <a href="#tab-duas" data-tab-go="duas" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>Duas</a>
+  <a href="#tab-tawaf" data-tab-go="tawaf" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6"/></svg></span>Tawaf &amp; Sa'i</a>
+  <a href="#tab-prepare" data-tab-go="prepare" aria-current="false"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 13l2 2 4-4"/></svg></span>Prepare</a>
+</nav>
+
+<footer data-tab="home" data-view="any">
   <div class="wrap" style="display:grid;gap:10px">
     <p class="ar-f">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
     <p>May Allah accept your Umrah, forgive your sins and answer your duas. Ameen.</p>
@@ -1194,7 +1292,7 @@ const ls = {
   get(k,d){try{const v=localStorage.getItem("umrah:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem("umrah:"+k,JSON.stringify(v))}catch(e){}}
 };
-const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true}, ls.get("settings",{}));
+const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true,fold:true,name:"",tripStart:"2026-11-03",tripEnd:"2026-12-01"}, ls.get("settings",{}));
 function saveS(){ls.set("settings",S)}
 
 /* recordings in IndexedDB, mirrored in memory so playback starts inside the tap */
@@ -1217,8 +1315,8 @@ function card(d){
   const tagCls = d.tag==="Sunnah"||d.tag==="Quran" ? "badge sunnah":"badge";
   const first=!seenCards.has(d.id); seenCards.add(d.id);   // a dua can appear in both guides; only the first copy gets the id
   return `<article class="dua reveal${REC[d.id]?" has-rec":""}${AUDIO[d.id]?"":" no-audio"}"${first?` id="dua-${d.id}"`:""} data-id="${d.id}">
-   <div class="dua-top"><div><h4>${esc(d.title)}</h4><p class="when">${esc(d.when)}</p></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="${tagCls}">${esc(d.tag)}</span><span class="badge rec-badge">Recorded voice</span></div></div>
+   <div class="dua-top"><button type="button" class="dua-toggle" aria-expanded="false"><h4>${esc(d.title)}</h4><p class="when">${esc(d.when)}</p><p class="ar-peek" lang="ar">${d.lines[0].ar}</p></button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="${tagCls}">${esc(d.tag)}</span><span class="badge rec-badge">Recorded voice</span><span class="chev" aria-hidden="true"></span></div></div>
    <div class="ar" lang="ar">${d.lines.map((l,i)=>`<span class="ln" data-i="${i}">${l.ar}</span>`).join("")}</div>
    <div class="ro">${d.lines.map((l,i)=>`<span class="ln" data-i="${i}">${esc(l.ro)}</span>`).join("")}</div>
    <p class="ur" lang="ur">${d.ur}</p>
@@ -1267,16 +1365,28 @@ const ORDERS = {
   umrah:[...stepIds(STEPS), ...D.filter(d=>d.g).map(d=>d.id)],
   madinah:[...new Set(stepIds(MSTEPS))]
 };
-let view="umrah";
+let view=ls.get("view","umrah")==="madinah"?"madinah":"umrah";
 /* the practice list follows the open guide; a dua opened from the other guide uses that guide's list */
 const orderFor = id => ORDERS[view].includes(id) ? ORDERS[view] : (ORDERS.umrah.includes(id) ? ORDERS.umrah : ORDERS.madinah);
 
 /* ---------------- settings UI ---------------- */
+const SEG_TXT={rate:{"0.55":"Slow","0.8":"Normal"},repeat:{"1":"1×","3":"3×","7":"7×","0":"Non-stop"},mode:{line:"Line by line",whole:"Whole dua"}};
+function turnLabel(){const n=(S.name||"").trim();return n?n+"'s turn":"Listener's turn"}
+function applyName(){
+  const n=(S.name||"").trim();
+  document.querySelectorAll('.seg[data-setting="gap"] button[data-v="turn"]').forEach(b=>b.textContent=turnLabel());
+  document.getElementById("pauseLbl").textContent = n?`Pause for ${n} to repeat`:"Pause for the listener to repeat";
+}
+function syncSum(){
+  const g=S.gap==="turn"?turnLabel():(+S.gap>0?S.gap+" sec pause":"No pause");
+  document.getElementById("listenSum").textContent=[SEG_TXT.rate[S.rate],SEG_TXT.repeat[S.repeat],SEG_TXT.mode[S.mode],g].filter(Boolean).join(" · ");
+}
 function syncSegs(){
   document.querySelectorAll(".seg[data-setting]").forEach(seg=>{
     const k=seg.dataset.setting;
     seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===String(S[k]))));
   });
+  syncSum();
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest(".seg[data-setting] button"); if(!b) return;
@@ -1285,11 +1395,15 @@ document.addEventListener("click",e=>{
 const tg=[["showRo","ro","hide-ro"],["showUr","ur","hide-ur"],["showEn","en","hide-en"]];
 tg.forEach(([id,k,cls])=>{const el=document.getElementById(id);el.checked=S[k];document.body.classList.toggle(cls,!S[k]);
   el.addEventListener("change",()=>{S[k]=el.checked;saveS();document.body.classList.toggle(cls,!S[k])})});
+const foldEl=document.getElementById("foldDuas");foldEl.checked=S.fold;document.body.classList.toggle("fold-duas",S.fold);
+foldEl.addEventListener("change",()=>{S.fold=foldEl.checked;saveS();document.body.classList.toggle("fold-duas",S.fold)});
+function setOpen(c,on){c.classList.toggle("open",on);const t=c.querySelector(".dua-toggle");if(t)t.setAttribute("aria-expanded",String(on))}
+document.addEventListener("click",e=>{const t=e.target.closest(".dua-toggle");if(!t)return;const c=t.closest(".dua");setOpen(c,!c.classList.contains("open"))});
 const useRec=document.getElementById("useRec");useRec.checked=S.rec;useRec.addEventListener("change",()=>{S.rec=useRec.checked;saveS()});
 function applySize(){const base=window.matchMedia("(max-width:720px)").matches?1.85:2.1;document.documentElement.style.setProperty("--ar-size",(base+S.size*0.3).toFixed(2)+"rem")}
 document.getElementById("bigger").onclick=()=>{S.size=Math.min(5,S.size+1);saveS();applySize()};
 document.getElementById("smaller").onclick=()=>{S.size=Math.max(-2,S.size-1);saveS();applySize()};
-applySize(); syncSegs();
+applyName(); applySize(); syncSegs();
 
 /* ---------------- recitations ---------------- */
 /* Every dua plays a real human recitation, never a computer voice.
@@ -1441,7 +1555,7 @@ views.add((ev,s,x)=>{
 document.addEventListener("click",e=>{
   const b=e.target.closest(".dua [data-act]"); if(!b) return;
   const id=b.closest(".dua").dataset.id, act=b.dataset.act;
-  if(act==="play"){ if(session&&session.id===id) stop(); else play(id); }
+  if(act==="play"){ if(session&&session.id===id) stop(); else { setOpen(b.closest(".dua"),true); ls.set("lastDua",id); updContinue(); play(id); } }
   if(act==="practice") openPractice(id);
   if(act==="rec") toggleRecPanel(b.closest(".dua"));
 });
@@ -1829,13 +1943,46 @@ cl.addEventListener("change",e=>{const id=e.target.dataset.id;e.target.checked?d
 updCheck();
 
 /* ---------------- trip status ---------------- */
-(function(){
-  const start=new Date(2026,10,3), end=new Date(2026,11,1), now=new Date(); now.setHours(0,0,0,0);
+const fmtDay = d => d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const parseDay = v => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||""); return m?new Date(+m[1],+m[2]-1,+m[3]):null; };
+function updTrip(){
+  const start=parseDay(S.tripStart), end=parseDay(S.tripEnd), now=new Date(); now.setHours(0,0,0,0);
   const day=864e5, el=document.getElementById("tripStatus");
+  document.getElementById("depDate").textContent = start?fmtDay(start):"Set date";
+  document.getElementById("retDate").textContent = end?fmtDay(end):"Set date";
+  if(!start||!end||end<start){el.innerHTML="Add your dates";return;}
+  const total=Math.round((end-start)/day)+1;
   if(now<start){const n=Math.round((start-now)/day); el.innerHTML=n===1?"<strong>Departs tomorrow</strong>":`Departs in <strong>${n} days</strong>`;}
-  else if(now<=end){el.innerHTML=`Day <strong>${Math.round((now-start)/day)+1}</strong> of 29`;}
+  else if(now<=end){el.innerHTML=`Day <strong>${Math.round((now-start)/day)+1}</strong> of ${total}`;}
   else el.innerHTML="<strong>Umrah Mubarak</strong>";
+}
+(function(){
+  const a=document.getElementById("tripStart"), b=document.getElementById("tripEnd"), n=document.getElementById("listenerName");
+  a.value=S.tripStart||""; b.value=S.tripEnd||""; n.value=S.name||"";
+  a.addEventListener("change",()=>{S.tripStart=a.value;saveS();updTrip()});
+  b.addEventListener("change",()=>{S.tripEnd=b.value;saveS();updTrip()});
+  n.addEventListener("input",()=>{S.name=n.value;saveS();applyName();syncSum()});
+  updTrip();
 })();
+
+/* ---------------- continue card on Home ---------------- */
+function updContinue(){
+  const id=ls.get("lastDua",null), d=id&&byId[id], card=document.getElementById("continueCard");
+  const find=(list,prefix)=>{const i=list.findIndex(s=>s.duas.includes(id)||(s.more&&s.more.ids.includes(id)));return i<0?null:{i,list,prefix}};
+  const hit=d&&(find(STEPS,"step")||find(MSTEPS,"mstep"));
+  if(d){
+    card.href="#"+(document.getElementById("dua-"+id)?"dua-"+id:(hit?hit.prefix+"-"+(hit.i+1):"more-duas"));
+    document.getElementById("contStep").textContent=hit?`Step ${hit.i+1} of ${hit.list.length}`:"More duas";
+    document.getElementById("contTitle").textContent=d.title;
+    document.getElementById("contNote").textContent=hit?hit.list[hit.i].t:"Last dua you listened to";
+  }else{
+    const m=view==="madinah", list=m?MSTEPS:STEPS;
+    card.href=m?"#mstep-1":"#step-1";
+    document.getElementById("contStep").textContent=`Step 1 of ${list.length}`;
+    document.getElementById("contTitle").textContent=list[0].t;
+    document.getElementById("contNote").textContent="Start with the first step";
+  }
+}
 
 /* ---------------- hero star pattern ---------------- */
 (function(){
@@ -1895,19 +2042,30 @@ const NAV = {
   umrah:[["#journey","Steps"],["#kaaba-map","Kaaba map"],["#more-duas","More duas"],["#counter","Tawaf & Sa'i"],["#places","Makkah places"],["#prepare","Ihram & checklist"]],
   madinah:[["#madinah","Madinah steps"],["#madinah-places","Places & etiquette"]]
 };
+const TABS=["home","guide","duas","tawaf","prepare"];
+let tab = TABS.includes(ls.get("tab","home")) ? ls.get("tab","home") : "home";
+function applyVisibility(){
+  document.querySelectorAll("[data-tab]").forEach(sec=>{ const v=sec.dataset.view; sec.hidden = !(sec.dataset.tab===tab && (!v || v==="any" || v===view)); });
+  document.querySelectorAll(".tabbar [data-tab-go]").forEach(a=>a.setAttribute("aria-current", a.dataset.tabGo===tab?"page":"false"));
+  ls.set("tab",tab);
+}
 function setView(v){
   view = v==="madinah" ? "madinah" : "umrah";
-  document.querySelectorAll("[data-view]").forEach(sec=>{ sec.hidden = sec.dataset.view!==view; });
+  applyVisibility(); updContinue();
   document.querySelectorAll(".view-switch [data-go]").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.go===view)));
   document.getElementById("navLinks").innerHTML = NAV[view].map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("");
   ls.set("view",view);
 }
-function viewOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-view]"); return sec?sec.dataset.view:null; }
+function viewOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-view]"); const v=sec&&sec.dataset.view; return v==="umrah"||v==="madinah"?v:null; }
+function tabOf(id){ const el=id&&document.getElementById(id); const sec=el&&el.closest("[data-tab]"); return sec?sec.dataset.tab:null; }
 function route(scroll){
   const h=location.hash.slice(1);
-  const v = (h==="umrah"||h==="madinah") ? h : (viewOf(h) || ls.get("view","umrah"));
+  if(h.startsWith("tab-") && TABS.includes(h.slice(4))){ tab=h.slice(4); setView(view); if(scroll) window.scrollTo(0,0); return; }
+  const v = (h==="umrah"||h==="madinah") ? h : (viewOf(h) || (h?view:ls.get("view","umrah")));
   if(v!==view) stop();
+  if(h!=="umrah" && h!=="madinah" && tabOf(h)) tab=tabOf(h);
   setView(v);
+  const dua=h.startsWith("dua-")&&document.getElementById(h); if(dua) setOpen(dua,true);
   if(!scroll) return;
   const target = (h==="umrah"||h==="madinah") ? document.querySelector(`[data-view="${view}"]:not([hidden])`) : document.getElementById(h);
   if(target) target.scrollIntoView({behavior:"auto",block:"start"});
