@@ -493,6 +493,7 @@ body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
 .qibla{display:none;gap:12px;align-items:center;border-top:1px dashed var(--line);padding-top:12px}
 .qibla.open{display:flex;flex-wrap:wrap}
 .qibla-dial{width:96px;height:96px;border-radius:50%;border:2px solid var(--line);position:relative;flex:none;background:var(--bg)}
+.qibla-dial i[hidden]{display:none}
 .qibla-dial i{position:absolute;left:50%;top:8px;bottom:50%;width:4px;margin-left:-2px;background:var(--gold-bright);border-radius:4px;transform-origin:50% 100%;transition:transform .2s}
 .qibla-dial i::before{content:"";position:absolute;top:-6px;left:-5px;border:7px solid transparent;border-bottom-color:var(--gold-bright);border-top:0}
 .qibla-dial span{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:700;color:var(--muted)}
@@ -2253,7 +2254,7 @@ function applyVisibility(){
 }
 function setView(v){
   view = v==="madinah" ? "madinah" : "umrah";
-  applyVisibility(); updContinue(); if(FEAT){updPrayer();updLearned();}
+  applyVisibility(); updContinue(); if(FEAT){updPrayer();updLearned();cityQibla();}
   document.querySelectorAll(".view-switch [data-go]").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.go===view)));
   document.getElementById("navLinks").innerHTML = NAV[view].map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join("");
   ls.set("view",view);
@@ -2321,14 +2322,18 @@ document.addEventListener("click",e=>{if(e.target.closest('.seg[data-setting="as
 setInterval(updPrayer,30000);
 
 /* Qibla: bearing from where you are to the Kaaba; the compass needs the phone's permission */
-let qiblaDeg=null, heading=null;
+let qiblaDeg=null, heading=null, qiblaSrc="city";
 const bearing=(la,lo)=>{const p1=dtr(la),p2=dtr(KAABA.lat),dl=dtr(KAABA.lng-lo);return fixA(rtd(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))))};
-function drawQibla(){const a=document.getElementById("qiblaArrow"); if(qiblaDeg==null) return; a.style.transform=`rotate(${(qiblaDeg-(heading||0))}deg)`;}
+function drawQibla(){const a=document.getElementById("qiblaArrow"); a.hidden=qiblaDeg==null; if(qiblaDeg==null) return; a.style.transform=`rotate(${(qiblaDeg-(heading||0))}deg)`;}
 function setQibla(la,lo,where){qiblaDeg=bearing(la,lo);
-  document.getElementById("qiblaTxt").textContent=`From ${where}, the Qibla is ${Math.round(qiblaDeg)}° from north${heading==null?". Turn on the compass to point the arrow.":"."} Inside the Haram, face the Kaaba.`;drawQibla()}
-document.getElementById("qiblaBtn").onclick=()=>{const b=document.getElementById("qiblaBox");b.classList.toggle("open");if(qiblaDeg==null){const c=CITY[view];setQibla(c.lat,c.lng,"the centre of "+c.name)}};
+  document.getElementById("qiblaTxt").textContent=`From ${where}, the Qibla is ${Math.round(qiblaDeg)}° from north${heading==null?". Turn on the compass to point the arrow.":"."}${view==="umrah"?" Inside the Haram, face the Kaaba.":""}`;drawQibla()}
+// Without the user's location: in Makkah the city centre is next to the Kaaba, so a bearing from it means nothing.
+function cityQibla(){if(qiblaSrc==="loc") return; const c=CITY[view];
+  if(view==="umrah"){qiblaDeg=null;drawQibla();document.getElementById("qiblaTxt").textContent="In the Haram, face the Kaaba. Elsewhere in Makkah, tap Use my location for the exact direction from where you are.";}
+  else setQibla(c.lat,c.lng,"the centre of "+c.name)}
+document.getElementById("qiblaBtn").onclick=()=>{const b=document.getElementById("qiblaBox");b.classList.toggle("open");cityQibla()};
 document.getElementById("qiblaLoc").onclick=()=>{if(!navigator.geolocation){document.getElementById("qiblaTxt").textContent="This phone can't share its location here.";return}
-  navigator.geolocation.getCurrentPosition(p=>setQibla(p.coords.latitude,p.coords.longitude,"where you are"),()=>{document.getElementById("qiblaTxt").textContent="Location is off, so this uses the city centre. In Makkah that can be far off: ask at the hotel or look for the Qibla sticker."},{enableHighAccuracy:true,timeout:15000})};
+  navigator.geolocation.getCurrentPosition(p=>{qiblaSrc="loc";setQibla(p.coords.latitude,p.coords.longitude,"where you are")},()=>{document.getElementById("qiblaTxt").textContent=view==="umrah"?"Location is off. In the Haram, face the Kaaba. Elsewhere, ask at the hotel or look for the Qibla sticker in your room.":"Location is off, so this uses the centre of Madinah. Ask at the hotel or look for the Qibla sticker in your room for the exact direction."},{enableHighAccuracy:true,timeout:15000})};
 function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==="number") h=e.webkitCompassHeading; else if(e.absolute&&typeof e.alpha==="number") h=360-e.alpha; if(h!=null){heading=h;drawQibla()}}
 document.getElementById("qiblaCompass").onclick=async()=>{
   try{ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){ if(await DeviceOrientationEvent.requestPermission()!=="granted") return; } }catch(e){return}
