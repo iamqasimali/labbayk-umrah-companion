@@ -577,7 +577,7 @@ body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
 .rc-row span{color:#8f897a;font-size:.85rem;text-align:right}
 .rc-big{width:100%;min-height:60px;border-radius:20px;border:0;background:#e2c06d;color:#141210;font-weight:700;font-size:1.1rem}
 .rc-ghost{width:100%;min-height:50px;border-radius:18px;border:1px solid rgba(226,192,109,.4);background:transparent;color:#efe7d2;font-weight:600}
-.counter[hidden]{display:none}
+.counter[hidden],.trip[hidden],.trip .chip[hidden]{display:none}
 .counter-launch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.counter-launch{grid-template-columns:1fr}}
 .cl{display:grid;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;font:inherit;color:var(--ink)}
@@ -605,10 +605,10 @@ body.fold-duas .dua.open .chev{transform:rotate(-135deg);margin-top:12px}
       <p class="ar-title" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p>
       <h1>Labbayk Umrah Companion</h1>
       <p class="lede">Two guides: the Umrah in Makkah, and your visit to Madinah. Every dua in Arabic, Roman Urdu, Urdu and English. Press play to listen, and set it to repeat until the words stay with you.</p>
-      <div class="trip">
-        <span class="chip"><strong id="depDate">3 Nov</strong> Depart</span>
-        <span class="chip"><strong id="retDate">1 Dec</strong> Return flight</span>
-        <span class="chip" id="tripStatus">29 days</span>
+      <div class="trip" id="tripChips" hidden>
+        <span class="chip" id="depChip"><strong id="depDate"></strong> Depart</span>
+        <span class="chip" id="retChip"><strong id="retDate"></strong> Return flight</span>
+        <span class="chip" id="tripStatus"></span>
       </div>
     </div>
     <div class="ring" aria-hidden="true">
@@ -1377,7 +1377,7 @@ const byId = Object.fromEntries(D.map(d=>[d.id,d]));
 const AUDIO = {"travel":{"n":2},"ride":{"n":7},"talbiyah":{"n":4},"enter":{"n":4},"exit":{"n":3},"kaaba":{"n":2},"tawafStart":{"n":1},"rabbana":{"n":3},"maqam":{"n":1},"zamzam":{"n":3},"safaVerse":{"n":4},"safaDhikr":{"n":5},"durood":{"n":6},"istighfar":{"n":3},"forgive":{"n":1},"parents":{"n":1},"family":{"n":1},"ease":{"n":2},"knowledge":{"n":1},"hasbun":{"n":1},"taqabbal":{"n":2},"tuzigh":{"n":2},"zalamna":{"n":1},"ibrahimDua":{"n":3},"jannah":{"n":2},"afiyah":{"n":2},"yaHayyu":{"n":3},"ainni":{"n":1},"sayyid":{"n":6},"karb":{"n":3},"janazah":{"n":5},"pain":{"n":2},"fatir":{"n":2},"baqi":{"n":4}};
 
 const STEPS = [
- {t:"Before leaving home",p:"Your home in Pakistan · 3 November",
+ {t:"Before leaving home",p:"Your home in Pakistan",
   b:"Remove unwanted hair, trim your nails, take a ghusl and put perfume on your body (not on the Ihram cloth). Men can put on the Ihram sheets at home if that is easier. Pray two rak'ahs before leaving and ask Allah for ease and acceptance. Ask family to forgive you and settle any debts.",
   tips:["Before leaving, recite Ayatul Kursi, Surah al-Ikhlas, al-Falaq and an-Nas once","Take one thing at a time. Leave ego and temper at home and be patient with crowds","Set daily goals: Quran, nafl salah, duas, tasbeeh and quiet reflection","Carry a light backpack: cash, a small Quran, a dua book, a light prayer mat, tissues and snacks","Keep passport, visa and the Nusuk app ready"],duas:["travel","ride"]},
  {t:"At the Miqat: entering Ihram",p:"On the plane before Jeddah, or Dhul Hulaifah from Madinah",
@@ -1486,7 +1486,9 @@ const ls = {
   get(k,d){try{const v=localStorage.getItem("umrah:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem("umrah:"+k,JSON.stringify(v))}catch(e){}}
 };
-const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true,fold:true,asr:"1",name:"",tripStart:"2026-11-03",tripEnd:"2026-12-01"}, ls.get("settings",{}));
+const S = Object.assign({rate:"0.55",repeat:"3",gap:"turn",mode:"line",size:0,ro:true,ur:true,en:true,rec:true,fold:true,asr:"1",name:"",tripStart:"",tripEnd:""}, ls.get("settings",{}));
+// Older versions saved sample dates (3 Nov to 1 Dec 2026) as defaults; drop them so only dates the user enters show.
+if(S.tripStart==="2026-11-03"&&S.tripEnd==="2026-12-01"){S.tripStart="";S.tripEnd=""}
 function saveS(){ls.set("settings",S)}
 
 /* recordings in IndexedDB, mirrored in memory so playback starts inside the tap */
@@ -2145,9 +2147,12 @@ const parseDay = v => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||""); return 
 function updTrip(){
   const start=parseDay(S.tripStart), end=parseDay(S.tripEnd), now=new Date(); now.setHours(0,0,0,0);
   const day=864e5, el=document.getElementById("tripStatus");
-  document.getElementById("depDate").textContent = start?fmtDay(start):"Set date";
-  document.getElementById("retDate").textContent = end?fmtDay(end):"Set date";
-  if(!start||!end||end<start){el.innerHTML="Add your dates";return;}
+  document.getElementById("tripChips").hidden = !start && !end;
+  document.getElementById("depChip").hidden = !start; document.getElementById("retChip").hidden = !end;
+  document.getElementById("depDate").textContent = start?fmtDay(start):"";
+  document.getElementById("retDate").textContent = end?fmtDay(end):"";
+  el.hidden = !start||!end||end<start;
+  if(el.hidden){el.innerHTML="";return;}
   const total=Math.round((end-start)/day)+1;
   if(now<start){const n=Math.round((start-now)/day); el.innerHTML=n===1?"<strong>Departs tomorrow</strong>":`Departs in <strong>${n} days</strong>`;}
   else if(now<=end){el.innerHTML=`Day <strong>${Math.round((now-start)/day)+1}</strong> of ${total}`;}
